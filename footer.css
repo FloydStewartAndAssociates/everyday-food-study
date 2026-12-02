@@ -7,7 +7,7 @@
   color: var(--navy);
 }
 
-.study-footer[hidden] { display: none; }
+.study-footer nav button[hidden] { display: none; }
 
 .study-footer-brand {
   align-content: center;

@@ -124,13 +124,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--navy); }
   <nav aria-label="Footer">
     <a id="footer-about" href="#top">About the study</a>
     <button id="footer-start" type="button">Start the quiz</button>
-    <a href="#top">Back to top</a>
+    <a href="#">Back to top</a>
   </nav>
 </footer>
 <script>
 (()=>{'use strict';
 const quizSection = document.getElementById('quiz');
-const studyFooter = document.getElementById('study-footer');
+const footerStart = document.getElementById('footer-start');
 const studyAbout = document.querySelector('.study-about');
 
 document.getElementById('footer-about').addEventListener('click', (event) => {
@@ -141,13 +141,14 @@ document.getElementById('footer-about').addEventListener('click', (event) => {
 });
 
 document.getElementById('start-food-quiz').addEventListener('click', startQuiz);
-document.getElementById('footer-start').addEventListener('click', startQuiz);
+footerStart.addEventListener('click', startQuiz);
 
 function startQuiz() {
+  studyAbout.open = false;
   document.getElementById('food-hero').hidden = true;
   document.getElementById('food-path-preview').hidden = true;
   document.getElementById('food-expectations').hidden = true;
-  studyFooter.hidden = true;
+  footerStart.hidden = true;
   quizSection.hidden = false;
   focusQuizHeading();
 }
