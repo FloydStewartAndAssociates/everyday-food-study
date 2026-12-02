@@ -1,0 +1,98 @@
+.study-footer {
+  display: grid;
+  grid-template-columns: 27% 38% 35%;
+  margin: 0 clamp(12px, 2.2vw, 34px) clamp(14px, 1.65vw, 25px);
+  border: 2px solid var(--navy);
+  background: var(--glacier);
+  color: var(--navy);
+}
+
+.study-footer[hidden] { display: none; }
+
+.study-footer-brand {
+  align-content: center;
+  padding: clamp(18px, 2vw, 34px) clamp(16px, 2.4vw, 42px);
+  font: 700 clamp(28px, 4.1vw, 78px)/.86 "Archivo Narrow", "Arial Narrow", sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+
+.study-footer-info {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border-inline: 2px solid currentColor;
+  font-family: system-ui, sans-serif;
+}
+
+.study-footer-info p {
+  align-content: center;
+  margin: 0;
+  padding: 12px clamp(14px, 2.15vw, 36px);
+}
+
+.study-footer-info p:first-child {
+  font-size: clamp(18px, 2.12vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.study-footer-info p:last-child {
+  border-top: 2px solid currentColor;
+  font-size: clamp(14px, 1.56vw, 26px);
+}
+
+.study-footer nav {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: clamp(156px, 15vw, 220px);
+  padding: 12px 43% 12px clamp(14px, 2.15vw, 36px);
+  font: 700 clamp(16px, 1.72vw, 30px)/1.15 system-ui, sans-serif;
+}
+
+.study-footer nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: min(42%, 220px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border-radius: 100% 0 0 0;
+  background:
+    radial-gradient(circle farthest-side at 100% 100%,
+      transparent 0 79%, var(--glacier) 79% 89%, var(--lemon) 89%),
+    conic-gradient(at 100% 100%,
+      transparent 0deg 275deg, var(--lemon) 277deg 297deg,
+      transparent 299deg 304deg, var(--lemon) 306deg 326deg,
+      transparent 328deg 333deg, var(--lemon) 335deg 355deg,
+      transparent 357deg);
+  z-index: -1;
+}
+
+.study-footer nav :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.study-footer nav :is(a, button):hover { text-decoration-thickness: .14em; }
+.study-footer nav :is(a, button):focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+@media (max-width: 740px) {
+  .study-footer { grid-template-columns: 1fr; }
+  .study-footer-brand { padding-top: 8px; }
+  .study-footer-info { border-inline: 0; border-block: 2px solid currentColor; }
+  .study-footer-info p:last-child { border-top: 0; padding-top: 0; }
+  .study-footer nav { padding: 8px 124px 12px 16px; }
+  .study-footer nav::after { width: min(36%, 124px); }
+}

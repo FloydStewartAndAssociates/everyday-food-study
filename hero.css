@@ -1,0 +1,99 @@
+.lemon-poster {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: clamp(8px, 1cqw, 20px);
+  display: grid;
+  align-items: end;
+  container-type: inline-size;
+  margin-block-start: clamp(16px, 2vw, 32px);
+  margin-inline: clamp(12px, 2.2vw, 34px);
+  color: var(--navy);
+}
+
+.lemon-poster-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 2cqw, 40px) 0 0 1cqw;
+  width: 49%;
+  min-height: clamp(360px, 41cqw, 680px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.lemon-poster h1 {
+  max-width: none;
+  margin: 0;
+  font: 700 clamp(42px, 7.65cqw, 128px)/.9 "Archivo Narrow", "Arial Narrow", sans-serif;
+  letter-spacing: -.035em;
+}
+
+.lemon-poster p {
+  max-width: 28ch;
+  margin: clamp(14px, 1.8cqw, 26px) 0 calc(clamp(16px, 1.9cqw, 30px) + clamp(10px, .9cqw, 22px));
+  font: 600 clamp(17px, 2.25cqw, 32px)/1.08 "Archivo Narrow", "Arial Narrow", sans-serif;
+}
+
+.lemon-poster button {
+  display: inline-flex;
+  align-items: stretch;
+  gap: clamp(16px, 2.2cqw, 34px);
+  min-height: clamp(44px, 5.8cqw, 82px);
+  padding: 0 0 0 clamp(16px, 2.4cqw, 36px);
+  border: 0;
+  color: var(--glacier);
+  background: var(--navy);
+  font: 700 clamp(19px, 3.15cqw, 42px)/1.8 "Archivo Narrow", "Arial Narrow", sans-serif;
+}
+
+.poster-button-label { align-self: center; }
+
+.poster-button-arrow {
+  display: grid;
+  place-items: center;
+  min-width: clamp(44px, 5.5cqw, 76px);
+  color: var(--navy);
+  background: var(--lemon);
+  font: 700 1.3em/1 system-ui, sans-serif;
+}
+.lemon-poster button:hover .poster-button-arrow { color: var(--lemon); background: var(--navy); }
+
+.lemon-poster-baseline {
+  position: absolute;
+  inset: auto 0 0 1cqw;
+  height: clamp(4px, .9cqw, 11px);
+  background: var(--navy);
+  pointer-events: none;
+}
+
+.lemon-poster-art {
+  position: absolute;
+  right: -7%;
+  bottom: -3.85%;
+  width: min(66%, 1060px);
+  height: auto;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .lemon-poster-copy { width: 100%; min-height: 0; padding: 24px 12px 12px; }
+  .lemon-poster h1 { font-size: clamp(38px, 10cqw, 61px); }
+  .poster-break { display: none; }
+  .lemon-poster p { margin: 14px 0 18px; }
+  .lemon-poster button { padding-left: 14px; gap: 14px; }
+  .lemon-poster-art {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    display: block;
+    width: min(100%, 460px);
+    margin: 0 auto -2.5cqw;
+  }
+  .lemon-poster-baseline { left: 0; }
+}
+
+@media (min-width: 1800px) {
+  .lemon-poster-art { right: 0; }
+}
