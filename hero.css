@@ -1,99 +1,88 @@
-.lemon-poster {
+.food-hero {
   position: relative;
   isolation: isolate;
-  overflow: clip;
-  padding-top: clamp(8px, 1cqw, 20px);
   display: grid;
-  align-items: end;
-  container-type: inline-size;
-  margin-block-start: clamp(16px, 2vw, 32px);
-  margin-inline: clamp(12px, 2.2vw, 34px);
-  color: var(--navy);
+  align-items: center;
+  min-height: max(252px, 20.5vw);
+  padding: clamp(18px, 1.42vw, 36px) 3.1vw;
+  background: #a38c6d;
 }
 
-.lemon-poster-copy {
-  position: relative;
-  z-index: 1;
-  padding: clamp(24px, 2cqw, 40px) 0 0 1cqw;
-  width: 49%;
-  min-height: clamp(360px, 41cqw, 680px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
+.food-hero[hidden] { display: none; }
+
+.food-hero-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-.lemon-poster h1 {
+.food-hero-copy {
+  width: 42%;
+  min-width: min(480px, 65%);
+  padding: clamp(17px, 1.3vw, 33px) clamp(22px, 2vw, 51px);
+  border-radius: clamp(18px, 1.55vw, 32px);
+  background: var(--cream);
+}
+
+.food-hero h1 {
   max-width: none;
   margin: 0;
-  font: 700 clamp(42px, 7.65cqw, 128px)/.9 "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: clamp(29px, 2.85vw, 70px);
+  line-height: 1.02;
   letter-spacing: -.035em;
 }
 
-.lemon-poster p {
-  max-width: 28ch;
-  margin: clamp(14px, 1.8cqw, 26px) 0 calc(clamp(16px, 1.9cqw, 30px) + clamp(10px, .9cqw, 22px));
-  font: 600 clamp(17px, 2.25cqw, 32px)/1.08 "Archivo Narrow", "Arial Narrow", sans-serif;
+.food-hero p {
+  margin: .55em 0 .75em;
+  font-size: clamp(15px, 1.07vw, 26px);
+  line-height: 1.32;
+  font-family: system-ui, sans-serif;
 }
 
-.lemon-poster button {
+.food-hero button {
   display: inline-flex;
   align-items: stretch;
-  gap: clamp(16px, 2.2cqw, 34px);
-  min-height: clamp(44px, 5.8cqw, 82px);
-  padding: 0 0 0 clamp(16px, 2.4cqw, 36px);
+  min-height: 44px;
+  padding: 0;
+  overflow: hidden;
   border: 0;
-  color: var(--glacier);
-  background: var(--navy);
-  font: 700 clamp(19px, 3.15cqw, 42px)/1.8 "Archivo Narrow", "Arial Narrow", sans-serif;
+  border-radius: 999px;
+  background: var(--teal);
+  color: white;
+  font-size: clamp(16px, 1.55vw, 32px);
+  font-weight: 800;
 }
 
-.poster-button-label { align-self: center; }
+.food-hero button span:first-child {
+  display: grid;
+  align-items: center;
+  padding: .16em 1.12em;
+}
 
-.poster-button-arrow {
+.food-hero-arrow {
   display: grid;
   place-items: center;
-  min-width: clamp(44px, 5.5cqw, 76px);
-  color: var(--navy);
+  width: 1.9em;
   background: var(--lemon);
-  font: 700 1.3em/1 system-ui, sans-serif;
-}
-.lemon-poster button:hover .poster-button-arrow { color: var(--lemon); background: var(--navy); }
-
-.lemon-poster-baseline {
-  position: absolute;
-  inset: auto 0 0 1cqw;
-  height: clamp(4px, .9cqw, 11px);
-  background: var(--navy);
-  pointer-events: none;
+  color: var(--ink);
+  font-size: 1.12em;
 }
 
-.lemon-poster-art {
-  position: absolute;
-  right: -7%;
-  bottom: -3.85%;
-  width: min(66%, 1060px);
-  height: auto;
-  pointer-events: none;
-}
+.food-hero button:hover { background: var(--ink); }
 
-@media (max-width: 760px) {
-  .lemon-poster-copy { width: 100%; min-height: 0; padding: 24px 12px 12px; }
-  .lemon-poster h1 { font-size: clamp(38px, 10cqw, 61px); }
-  .poster-break { display: none; }
-  .lemon-poster p { margin: 14px 0 18px; }
-  .lemon-poster button { padding-left: 14px; gap: 14px; }
-  .lemon-poster-art {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    display: block;
-    width: min(100%, 460px);
-    margin: 0 auto -2.5cqw;
+@media (max-width: 700px) {
+  .food-hero {
+    min-height: 380px;
+    align-items: end;
+    padding: 110px 14px 18px;
   }
-  .lemon-poster-baseline { left: 0; }
-}
 
-@media (min-width: 1800px) {
-  .lemon-poster-art { right: 0; }
+  .food-hero-photo { object-position: 72% center; }
+  .food-hero-copy { width: 100%; min-width: 0; padding: 17px; }
+  .food-hero h1 { font-size: clamp(27px, 6.8vw, 42px); }
+  .food-hero-break { display: none; }
 }

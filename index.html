@@ -1,15 +1,15 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#62A7EA"><title>Everyday Food Study | Your food personality — v0.9 DRAFT</title><style>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFF8EC"><title>Everyday Food Study | Your food personality — v0.9 DRAFT</title><style>
 :root {
-  --glacier: #62A7EA;
-  --navy: #0C1B48;
-  --lemon: #F2EA1E;
+  --glacier: #FFF8EC;
+  --navy: #123D40;
+  --lemon: #FFCC07;
   --surface: color-mix(in srgb, var(--glacier) 96%, var(--navy));
   --line: color-mix(in srgb, var(--glacier) 70%, var(--navy));
   --cream: var(--glacier);
   --ink: var(--navy);
   --dark: var(--navy);
   --muted: var(--navy);
-  --teal: var(--navy);
+  --teal: #087F83;
   --yellow: var(--lemon);
 }
 
@@ -62,76 +62,77 @@ body{background:var(--glacier);font-size:16px}
 .btn:hover { background: var(--lemon); color: var(--navy); }
 .choice.selected { background: var(--lemon); border-color: var(--navy); }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--navy); }
-</style><link rel="stylesheet" href="navbar.css"><link rel="stylesheet" href="hero.css"><link rel="stylesheet" href="editorial-spread.css"><link rel="stylesheet" href="tasting-strip.css"><link rel="stylesheet" href="quiz.css"><link rel="stylesheet" href="results.css"><link rel="stylesheet" href="footer.css"></head><body>
+</style><link rel="stylesheet" href="navbar.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="hero.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="editorial-spread.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="tasting-strip.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="quiz.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="results.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="footer.css?v=kitchen-table-fidelity"></head><body>
 <header id="top" class="study-masthead">
-  <a href="./" class="study-wordmark"><span>Everyday</span><span>Food Study</span></a>
+  <a href="./" class="study-wordmark"><span class="study-citrus" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 4a12 12 0 1 1-12 22l12-11z"/><path d="m17 15 8-6m-8 6 11 3m-11-3 5 11m-5-11-1 13"/></svg></span>Everyday Food Study</a>
   <details class="study-about">
-    <summary>About the study <span class="study-arrow" aria-hidden="true"></span></summary>
+    <summary>About the study <span class="study-chevron" aria-hidden="true"></span></summary>
     <p>A short quiz about everyday food choices. This research preview uses your answers in this browser to show your result.</p>
   </details>
 </header>
 <main>
-<section id="food-hero" class="lemon-poster" aria-labelledby="lemon-poster-title">
-  <div class="lemon-poster-copy">
-    <h1 id="lemon-poster-title">What do your<br class="poster-break"> food choices<br class="poster-break"> say about you?</h1>
-    <p>Eight quick questions about the way you choose or prepare food.</p>
-    <button id="start-food-quiz" type="button"><span class="poster-button-label">Start the quiz</span><span class="poster-button-arrow" aria-hidden="true">→</span></button>
+<section id="food-hero" class="food-hero" aria-labelledby="food-hero-title">
+  <img class="food-hero-photo" src="assets/through-the-pass.webp" alt="" fetchpriority="high">
+  <div class="food-hero-copy">
+    <h1 id="food-hero-title">What do your food<br class="food-hero-break"> choices say about you?</h1>
+    <p>Eight quick questions about how you choose or prepare food.</p>
+    <button id="start-food-quiz" type="button"><span>Start the quiz</span><span class="food-hero-arrow" aria-hidden="true">→</span></button>
   </div>
-  <div class="lemon-poster-baseline" aria-hidden="true"></div>
-  <img class="lemon-poster-art" src="assets/lemon-poster.webp" width="1536" height="1024" alt="">
 </section>
 <section id="food-path-preview" class="editorial-spread" aria-labelledby="food-path-preview-title">
   <div class="editorial-spread-inner">
     <h2 id="food-path-preview-title">Two ways to take the quiz</h2>
     <div class="editorial-spread-paths">
       <article>
-        <img src="assets/editorial-choosing.webp" alt="" width="648" height="164" loading="lazy" decoding="async">
-        <h3>Choosing food</h3>
-        <p>For the food you buy, order or pick from a menu.</p>
+        <img src="assets/table-choosing.webp" alt="" width="500" height="500" loading="lazy" decoding="async">
+        <div class="editorial-path-copy"><h3><button class="editorial-path-button" type="button" data-preview-path="customer">Choosing food<span aria-hidden="true">→</span></button></h3>
+        <p>How you decide what to eat, buy, or order.</p></div>
       </article>
       <article>
-        <img src="assets/editorial-preparing.webp" alt="" width="648" height="164" loading="lazy" decoding="async">
-        <h3>Preparing food</h3>
-        <p>For the meals you make for other people.</p>
+        <img src="assets/table-preparing.webp" alt="" width="500" height="500" loading="lazy" decoding="async">
+        <div class="editorial-path-copy"><h3><button class="editorial-path-button" type="button" data-preview-path="preparer">Preparing food<span aria-hidden="true">→</span></button></h3>
+        <p>How you plan, cook, and get food ready.</p></div>
       </article>
     </div>
   </div>
 </section>
 <section id="food-expectations" class="tasting-strip" aria-labelledby="food-expectations-title">
   <div class="tasting-strip-grid">
-    <h2 id="food-expectations-title">What to<br> expect</h2>
+    <h2 id="food-expectations-title">What to expect</h2>
     <div class="tasting-strip-item">
-      <h3><span class="tasting-strip-count">8</span> questions</h3>
-      <p>About 2 minutes.</p>
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>8 questions</h3>
     </div>
     <div class="tasting-strip-item tasting-strip-account">
-      <h3>No account<br> needed</h3>
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V5h14v12M3 17h18v2H3z"/></svg>No account needed</h3>
     </div>
     <div class="tasting-strip-item">
-      <h3>Your food<br> style</h3>
-      <p>Get a short reflection at the end.</p>
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Your food style<br>at the end</h3>
     </div>
   </div>
-  <p class="tasting-strip-privacy">Answers stay in your browser.</p>
 </section>
-<section id="quiz" class="quizarea" aria-label="Food choices quiz" hidden tabindex="-1"><div class="wrap"><div class="quiz"><div class="qhead"><strong id="stepLabel">Choose your path</strong><span id="pathLabel">Start here</span></div><div class="track"><div class="fill" id="fill"></div></div><div class="qbody" id="qbody" aria-live="polite"></div></div><p class="disclosure"><strong>Private prototype:</strong> answers are used only in this browser to show your result. They are not sent to a server. This prototype is not approved for public research; the research organiser must be identified truthfully and an appropriate privacy notice approved first. Please do not enter personal information.</p></div></section>
+<section id="quiz" class="quizarea" aria-label="Food choices quiz" hidden tabindex="-1"><div class="wrap"><div class="quiz"><div class="qhead"><strong id="stepLabel">Choose your path</strong><span id="pathLabel">Start here</span></div><div class="track"><div class="fill" id="fill"></div></div><div class="qbody" id="qbody" aria-live="polite"></div></div></div></section>
 <section class="about" hidden><div class="wrap"><div class="eyebrow">A little context</div><h2>More reflection than prediction.</h2><div class="faqs"><article><h3>Does this measure my actual personality?</h3><p>No. This short original quiz uses common personality themes such as curiosity, planning, social connection and familiarity. Its result is an invitation to reflect, not a validated personality score or diagnosis.</p></article><article><h3>Are there good or bad types?</h3><p>No. Every profile includes a strength and a possible blind spot. Nobody is ranked.</p></article><article><h3>Are my answers stored?</h3><p>No. They are held in page memory while the quiz is open and are not uploaded or recorded by this prototype.</p></article><article><h3>Who runs this study?</h3><p>The responsible organisation will be named before any public research begins. This draft does not invite real participants or collect their information.</p></article></div></div></section></main><footer id="study-footer" class="study-footer">
-  <div class="study-footer-brand">Everyday<br> Food&nbsp;Study</div>
+  <div class="study-footer-brand">Everyday <span>Food</span> Study</div>
   <div class="study-footer-info">
-    <p>A short quiz about how you choose or prepare food.</p>
-    <p>Preview · Answers stay in your browser.</p>
+    <button id="privacy-open" type="button" aria-haspopup="dialog">Answers stay in your browser</button>
   </div>
   <nav aria-label="Footer">
     <a id="footer-about" href="#top">About the study</a>
-    <button id="footer-start" type="button">Start the quiz</button>
-    <a href="#">Back to top</a>
+    <a href="#">Back to top <span aria-hidden="true">↑</span></a>
   </nav>
 </footer>
+<dialog id="study-privacy" class="study-privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Privacy in this preview</h2>
+  <p class="disclosure"><strong>Private prototype:</strong> answers are used only in this browser to show your result. They are not sent to a server. This prototype is not approved for public research; the research organiser must be identified truthfully and an appropriate privacy notice approved first. Please do not enter personal information.</p>
+  <form method="dialog"><button type="submit">Close</button></form>
+</dialog>
 <script>
 (()=>{'use strict';
 const quizSection = document.getElementById('quiz');
-const footerStart = document.getElementById('footer-start');
 const studyAbout = document.querySelector('.study-about');
+document.getElementById('privacy-open').addEventListener('click', () => {
+  document.getElementById('study-privacy').showModal();
+});
 
 document.getElementById('footer-about').addEventListener('click', (event) => {
   event.preventDefault();
@@ -141,14 +142,18 @@ document.getElementById('footer-about').addEventListener('click', (event) => {
 });
 
 document.getElementById('start-food-quiz').addEventListener('click', startQuiz);
-footerStart.addEventListener('click', startQuiz);
+document.querySelectorAll('[data-preview-path]').forEach(button => {
+  button.addEventListener('click', () => {
+    startQuiz();
+    choosePath(button.dataset.previewPath);
+  });
+});
 
 function startQuiz() {
   studyAbout.open = false;
   document.getElementById('food-hero').hidden = true;
   document.getElementById('food-path-preview').hidden = true;
   document.getElementById('food-expectations').hidden = true;
-  footerStart.hidden = true;
   quizSection.hidden = false;
   focusQuizHeading();
 }
@@ -169,7 +174,7 @@ const paths={customer:{label:'Choosing food',specific:[
 {q:'Which part of preparing food do you enjoy most?',opts:[['Trying flavours or techniques','explorer'],['Getting every step just right','planner'],['Seeing people enjoy what I made','connector'],['The familiar rhythm of cooking','comfort']]},
 {q:'You realise an ingredient is missing. What happens next?',opts:[['I improvise with something unexpected','explorer'],['I adjust the recipe carefully','planner'],['I ask others what they would prefer','connector'],['I switch to a dish I know well','comfort']]},
 {q:'What makes a meal you prepared feel successful?',opts:[['I created something new','explorer'],['Everything worked as intended','planner'],['People felt cared for','connector'],['It was satisfying and familiar','comfort']]}]}};
-let path='',step=-1,answers=[],busy=false;const el=document.getElementById('qbody'),sl=document.getElementById('stepLabel'),pl=document.getElementById('pathLabel'),fill=document.getElementById('fill');const questions=()=>[...paths[path].specific,...common];
+let path='',step=-1,answers=[];const el=document.getElementById('qbody'),sl=document.getElementById('stepLabel'),pl=document.getElementById('pathLabel'),fill=document.getElementById('fill');const questions=()=>[...paths[path].specific,...common];
 function focusQuizHeading() {
   if (quizSection.hidden) return;
   const heading = el.querySelector('h2');
@@ -178,53 +183,70 @@ function focusQuizHeading() {
   window.scrollTo({top:0,behavior:'instant'});
 }
 
+function choosePath(nextPath) {
+  path = nextPath;
+  step = 0;
+  answers = [];
+  render();
+}
+
 function render(){
-  busy=false;
   quizSection.classList.toggle('choosing-perspective',step<0);
   quizSection.classList.toggle('answering-question',step>=0 && step<8);
   quizSection.classList.toggle('showing-result',step>=8);
   if(step<0){
     el.innerHTML=`<div class="perspective-layout">
-    <h2>Which everyday<br class="perspective-break"> experience feels<br class="perspective-break"> closer to you?</h2>
+    <div class="perspective-intro"><h2>Which everyday experience feels closer to you?</h2><p>Pick the path that best fits how you want to take the quiz today.</p></div>
     <button class="path-panel" data-path="customer">
-      <img src="assets/choosing-food.webp" alt="" width="510" height="147">
-      <span class="path-caption">I usually choose, buy or order food <span class="path-arrow" aria-hidden="true">→</span></span>
+      <img src="assets/table-choosing.webp" alt="" width="500" height="500">
+      <span class="path-caption"><span><strong>Choosing food</strong><small>How you decide what to eat, buy, or order.</small></span> <span class="path-arrow" aria-hidden="true">→</span></span>
     </button>
     <button class="path-panel" data-path="preparer">
-      <img src="assets/preparing-food.webp" alt="" width="523" height="147">
-      <span class="path-caption">I often prepare food for other people <span class="path-arrow" aria-hidden="true">→</span></span>
+      <img src="assets/table-preparing.webp" alt="" width="500" height="500">
+      <span class="path-caption"><span><strong>Preparing food</strong><small>How you plan, cook, and get food ready.</small></span> <span class="path-arrow" aria-hidden="true">→</span></span>
     </button>
     </div>`;
     focusQuizHeading();
-    el.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{path=b.dataset.path;step=0;answers=[];render()});return  }
+    el.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>choosePath(b.dataset.path));return  }
   if(step>=8){result();return;}
   const items=questions();
   const item=items[step];
   el.innerHTML=`<div class="split-question">
     <div class="split-question-label">
-      <div class="split-meta"><strong>Question ${step+1} of ${items.length}</strong><span>${paths[path].label}</span></div>
-      <h2>${item.q}</h2>
+      <div class="split-meta"><strong>Question ${step+1} of ${items.length}</strong><button class="back" id="change-path" type="button">Change path</button></div>
       <div class="split-progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="${items.length}" aria-valuenow="${step+1}">
         ${items.map((_,i)=>`<span aria-hidden="true" class="${i===step?'current':i<step?'completed':''}"></span>`).join('')}
       </div>
+      <h2>${item.q}</h2>
     </div>
     <div class="split-responses">
-      <div class="choices">${item.opts.map((option,i)=>`<button class="choice${answers[step]===i?' selected':''}" data-i="${i}"><span>${option[0]}</span><span class="split-arrow" aria-hidden="true">→</span></button>`).join('')}</div>
-      <button class="back" id="prev">${step?'Previous question':'Change path'}</button>
+      <div class="choices">${item.opts.map((option,i)=>`<button class="choice${answers[step]===i?' selected':''}" data-i="${i}" aria-pressed="${answers[step]===i}"><span class="choice-indicator" aria-hidden="true"></span><span>${option[0]}</span></button>`).join('')}</div>
+      <div class="question-actions">
+        <button class="back" id="prev" type="button" ${step === 0 ? 'disabled' : ''}>← Previous</button>
+        <button id="next-question" type="button" ${answers[step] === undefined ? 'disabled' : ''}>${step === items.length - 1 ? 'See result' : 'Next'} <span aria-hidden="true">→</span></button>
+      </div>
     </div>
   </div>`;
   focusQuizHeading();
-  document.getElementById('prev').onclick=()=>{if(busy)return;step--;render();};
-  const choices=el.querySelectorAll('[data-i]');
-  choices.forEach(button=>button.onclick=()=>{
-    if(busy)return;
-    busy=true;
-    answers[step]=Number(button.dataset.i);
-    choices.forEach(choice=>{
-      choice.classList.toggle('selected',choice===button);
-      choice.disabled=true;
-    });
-    window.setTimeout(()=>{step++;render();},180);
+  document.getElementById('prev').onclick = () => { step--; render(); };
+  document.getElementById('change-path').onclick = () => { step = -1; render(); };
+  const next = document.getElementById('next-question');
+  next.onclick = () => {
+    if (answers[step] === undefined) return;
+    step++;
+    render();
+  };
+  const choices = el.querySelectorAll('[data-i]');
+  choices.forEach(button => {
+    button.onclick = () => {
+      answers[step] = Number(button.dataset.i);
+      choices.forEach(choice => {
+        const selected = choice === button;
+        choice.classList.toggle('selected', selected);
+        choice.setAttribute('aria-pressed', String(selected));
+      });
+      next.disabled = false;
+    };
   });
 }
 
@@ -235,17 +257,19 @@ function result(){sl.textContent='Your personality-style result';pl.textContent=
       <h2 class="resulttitle${p.name.length>24?' resulttitle-long':''}">${p.name}</h2>
       <strong>${p.line}</strong>
     </div>
-    <img class="market-poster-art" src="assets/market-poster-citrus.webp" alt="" width="484" height="206">
   </div>
+  <div class="market-poster-body">
+    <img class="market-poster-art" src="assets/table-result.webp" alt="" width="484" height="484">
   <div class="market-poster-insights">
     <div><h3>What you bring</h3><p>${p.strength}</p></div>
     <div><h3>Something to reflect on</h3><p>${p.prompt}</p></div>
   </div>
   <div class="market-poster-actions">
-    <button id="copy" type="button">Copy result</button>
-    <button id="retry" type="button">Try again</button>
+    <button id="copy" type="button"><span aria-hidden="true">⧉</span> Copy result</button>
+    <button id="retry" type="button"><span aria-hidden="true">↻</span> Try again</button>
   </div>
   <p id="copyStatus" role="status"></p>
+  </div>
   <details class="market-poster-details">
     <summary>More about your result</summary>
     <p>${scores[primary]} of your 8 choices matched this style. Your next closest style: ${types[secondary].name} (${scores[secondary]} choices). ${tie?'Two or more styles tied; the top title uses a consistent tie-break rule. ':''}This is a playful reflection, not a validated personality assessment.</p>
