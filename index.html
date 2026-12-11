@@ -1,281 +1,241 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFF8EC"><title>Everyday Food Study | Your food personality — v0.9 DRAFT</title><style>
-:root {
-  --glacier: #FFF8EC;
-  --navy: #123D40;
-  --lemon: #FFCC07;
-  --surface: color-mix(in srgb, var(--glacier) 96%, var(--navy));
-  --line: color-mix(in srgb, var(--glacier) 70%, var(--navy));
-  --cream: var(--glacier);
-  --ink: var(--navy);
-  --dark: var(--navy);
-  --muted: var(--navy);
-  --teal: #087F83;
-  --yellow: var(--lemon);
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Everyday Food Study | Engagement Concept v0.3 DRAFT</title>
+<style>
+@font-face{font-family:Rounded;src:local('Arial Rounded MT Bold'),local('ArialRoundedMTBold');font-display:swap}
+:root{--teal:#00ADB1;--dark:#087B80;--navy:#173D40;--yellow:#FFCC07;--soft:#eaf8f4;--muted:#607678;--line:#dce9e5;--bg:#f9fbfa;--purple:#653C85}
+*{box-sizing:border-box}body{margin:0;background:white;color:var(--navy);font-family:Rounded,'Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;line-height:1.55}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--dark)}.wrap{width:min(1000px,calc(100% - 36px));margin:auto}.nav{border-bottom:1px solid var(--line);background:white}.nav .wrap{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:17px;font-weight:900;letter-spacing:-.03em}.dots{display:inline-flex;gap:4px;margin-right:11px}.dots b{height:12px;width:12px;background:var(--teal);border-radius:50%}.dots b+ b{background:var(--yellow)}.small{font-size:12px;color:var(--muted)}.eyebrow{font-weight:800;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--dark)}h1,h2,h3{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(38px,6vw,69px);margin:17px 0 20px}h2{font-size:clamp(26px,4vw,40px);margin:8px 0 12px}h3{font-size:21px;margin:0 0 10px}.hero{text-align:center;padding:83px 0 73px;max-width:780px}.hero p{max-width:580px;margin:0 auto 28px;font-size:18px;color:var(--muted)}.underline{box-shadow:inset 0 -.18em var(--yellow)}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.btn{border:1px solid var(--dark);background:var(--dark);color:#fff;padding:13px 19px;border-radius:12px;font-weight:800;min-height:48px}.btn:hover:not(:disabled){filter:brightness(.91)}.btn.alt{background:white;color:var(--dark)}.btn.yellow{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}.meta{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-top:23px;color:var(--muted);font-size:12px}.main{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:54px 0 75px}.shell{max-width:760px;margin:auto}.card{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 10px 40px #0c58520a}.padding{padding:27px 30px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 28px;border-bottom:1px solid var(--line)}.segments{display:flex;gap:6px;margin:0 28px 4px}.segments i{display:block;height:8px;flex:1;background:#e6efeb;border-radius:20px}.segments i.done{background:var(--teal)}.segments i.now{background:var(--yellow);outline:2px solid #d8aa0b}.quizbody{padding:31px 30px}.prompt{font-size:clamp(25px,4vw,36px);letter-spacing:-.035em;line-height:1.18;margin:8px 0 12px}.hint{font-size:13px;color:var(--muted);margin:0 0 22px}.choices{display:grid;gap:9px}.choice{width:100%;background:white;border:1px solid #d6e6e1;display:flex;align-items:center;gap:13px;text-align:left;border-radius:12px;padding:13px 15px;min-height:62px;color:var(--navy)}.choice:hover{background:#f4fbf9}.choice.selected{background:var(--soft);border:2px solid var(--teal);padding:12px 14px}.number{width:33px;height:33px;display:grid;place-items:center;flex:none;background:#ecf5f2;color:var(--dark);border-radius:9px;font-size:13px}.choice.selected .number{background:var(--teal);color:white}.response{min-height:70px;background:#fff9e6;border:1px solid #ffe5a6;border-radius:11px;margin:17px 0 0;padding:13px 15px;font-size:14px;display:none}.response.show{display:block}.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:23px;flex-wrap:wrap}.subtle{background:none;border:0;color:var(--dark);font-weight:800;padding:10px 0}.kicker{font-size:12px;color:var(--dark);font-weight:800;letter-spacing:.08em;text-transform:uppercase}.note{border-left:3px solid var(--teal);padding:11px 15px;margin:17px 0;background:#f4faf8;font-size:13px;color:#43686a}.tag{display:inline-flex;align-items:center;padding:5px 11px;border-radius:30px;font-size:12px;background:#e3f5f1;color:#0b6267}.result{background:#f5faf8;border-radius:14px;padding:20px;margin:16px 0}.result strong{font-size:20px}.group-list{display:grid;gap:10px}.person{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#fff}.person span{display:block;color:var(--muted);font-size:12px}.input{border:1px solid var(--line);border-radius:10px;padding:13px 15px;width:100%}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hidden{display:none!important}.info{max-width:760px;margin:55px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:25px;font-size:13px;color:var(--muted)}.info h3{color:var(--navy);font-size:17px}.info article{border-top:1px solid var(--line);padding-top:17px}footer{font-size:12px;color:var(--muted);padding:24px 0}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.stat{padding:12px 14px;background:#f5faf8;border-radius:10px;font-size:13px}.chip{font-size:12px;color:#725500;background:#fff3c7;border-radius:30px;padding:6px 10px}.callout{border:1px dashed #87c3b7;padding:16px;border-radius:12px;background:#f4fcf9;font-size:14px}.stack{display:grid;gap:12px}.divider{border:0;border-top:1px solid var(--line);margin:22px 0}.live{display:inline-block;background:#fff4d0;padding:5px 10px;border-radius:10px;font-size:12px;color:#886000}
+@media(max-width:600px){.nav .wrap{min-height:61px}.hero{padding:60px 0 54px}.hero p{font-size:16px}.main{padding:32px 0 48px}.topbar{padding:15px}.segments{margin:0 15px 3px;gap:4px}.quizbody,.padding{padding:25px 19px}.info{grid-template-columns:1fr}.btn{font-size:14px}.person{align-items:flex-start}}
+
+/* v0.2 interaction polish */
+.hero{position:relative}.hero:before{content:'✦';position:absolute;right:9%;top:38px;color:var(--yellow);font-size:31px;transform:rotate(17deg)}
+.hero h1{max-width:820px;margin-left:auto;margin-right:auto}.hero .eyebrow{color:#087B80}
+.response{min-height:unset;background:#fff7d7;border:1px solid #f3d66f;border-radius:16px;font-size:16px;line-height:1.6;padding:17px 19px;animation:pop .22s ease-out;box-shadow:0 5px 0 #f9e8ad}
+.response .reaction-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#7e6300;margin-bottom:5px}.response .reaction-text{font-size:16px;font-weight:700}.response .reaction-combo{margin-top:8px;font-size:13px;color:#75610d}
+@keyframes pop{from{opacity:.3;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.result-reveal{padding:25px 20px;border-radius:18px;background:linear-gradient(135deg,#e9f9f4,#fff6cd);border:1px solid #b9e6d9;text-align:center;animation:pop .28s ease}
+.result-reveal .result-emoji{font-size:49px;line-height:1.25;display:block}.result-reveal .result-name{font-size:clamp(26px,5vw,39px);font-weight:900;line-height:1.13;display:block;margin:8px 0}.result-reveal p{margin:8px 0 0;color:#355a5a}.result-quote{padding:15px;background:white;border-radius:13px;margin-top:17px;font-weight:800}
+.followups{border:1px solid #cde5dd;border-radius:16px;padding:22px;background:#f8fcfa}.followups .question{font-size:20px;margin:7px 0 12px;line-height:1.3;font-weight:850}.follow-option{width:100%;background:white;border:1px solid #d3e5df;border-radius:11px;padding:12px 14px;text-align:left;margin-bottom:8px;color:var(--navy)}.follow-option:hover{background:#eef9f5}.follow-option.chosen{background:#d9f4e9;border-color:var(--teal);box-shadow:inset 3px 0 var(--teal)}.interest-reveal{margin-top:15px;background:#fff5cb;border-radius:15px;padding:18px;border:1px solid #eed98c}.interest-reveal h3{margin:0 0 8px}.privacy-line{margin-top:10px;font-size:12px;color:var(--muted)}
+@media(max-width:600px){.response .reaction-text{font-size:15px}.followups{padding:17px}}
+
+/* v0.3 - simplified home, retains original food photography */
+:root{--ivory:#fdfbf5}
+.nav{background:var(--ivory);border-bottom:1px solid #e9e9e0;position:relative;z-index:2}
+.nav .wrap{width:min(1380px,calc(100% - 70px));min-height:78px}
+.brand{font-size:clamp(20px,2.4vw,27px);font-weight:900;letter-spacing:-.045em;color:#07585d}
+.navdetails{position:relative;font-size:14px;font-weight:800;color:var(--navy)}
+.navdetails summary{list-style:none;cursor:pointer;padding:12px;white-space:nowrap}
+.navdetails summary::-webkit-details-marker{display:none}
+.navdetails summary span{padding-left:8px}
+.navpopup{position:absolute;right:0;top:45px;background:white;border:1px solid var(--line);width:265px;padding:17px;border-radius:13px;box-shadow:0 10px 24px #173d401a;font-size:13px;line-height:1.45}
+.navpopup p{margin:6px 0 12px;font-weight:500;color:var(--muted)}.navpopup span{color:var(--muted);font-weight:500;font-size:11px}
+.hero-outer{background:#fcfbf7;border-bottom:1px solid #e8ebe5}
+.hero{min-height:655px;padding:106px 0 72px;max-width:940px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero:before{display:none}
+.hero h1{font-size:clamp(48px,6.5vw,88px);line-height:1.06;letter-spacing:-.057em;margin:0 auto 30px;font-weight:900;max-width:1000px;color:#07585d}
+.hero .accent-word{color:#c08d00}
+.hero p{font-size:clamp(17px,1.9vw,21px);line-height:1.55;max-width:625px;margin:0 auto 32px;color:#355e60}
+.hero-primary{background:linear-gradient(100deg,#00a7a9,#087b80);border:0;color:#fff;padding:13px 27px;min-height:55px;border-radius:13px;box-shadow:0 4px 12px #00696b13}
+.hero-primary span{margin-left:8px}.hero-primary:hover{filter:brightness(.96)}
+.join-inline{display:block;margin:18px auto 28px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:#087b80;font-weight:800;font-size:14px;padding:4px}
+.hero-disclaimer{max-width:555px;font-size:13px;line-height:1.6;color:#6c7776;margin:auto auto 0}
+.photo-keep{background:#fff;padding:23px 0 24px;border-bottom:1px solid var(--line)}
+.photo-inner{display:flex;align-items:center;justify-content:space-between;gap:26px}
+.photo-caption span{font-size:11px;font-weight:900;letter-spacing:.08em;color:#087b80}
+.photo-caption p{font-size:15px;margin:5px 0 0;color:#496b6b}
+.photo-thumbs{display:grid;grid-template-columns:repeat(3,118px);gap:10px}
+.photo-thumbs img{width:118px;height:78px;object-fit:cover;border-radius:10px;border:1px solid #e8eae3}
+@media(max-width:650px){.nav .wrap{width:calc(100% - 30px);min-height:69px}.brand{font-size:19px}.navdetails{font-size:11px}.navdetails summary{padding:8px 0}.hero{min-height:580px;padding:92px 0 50px}.hero h1{font-size:clamp(42px,10.8vw,68px);margin-bottom:26px}.hero h1 br{display:none}.hero p{font-size:16px}.hero-disclaimer{font-size:12px}.photo-inner{display:block}.photo-caption{margin-bottom:15px}.photo-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.photo-thumbs img{width:100%;height:86px}.navpopup{right:0;max-width:260px}}
+</style><style>
+/* Fill the initial viewport and give each active step a full-height stage. */
+.hero-outer { min-height: calc(100svh - 71px); display: grid; align-items: center; }
+#experience:not(:has(.card:not(.hidden))) { display: none; }
+#experience:has(.card:not(.hidden)) { min-height: 100svh; }
+@media (max-width: 600px) {
+  .hero-outer { min-height: calc(100svh - 62px); }
 }
 
-@font-face{font-family:"LWC Arial Rounded";src:local("Arial Rounded MT Bold"),local("ArialRoundedMTBold"),local("Arial Rounded MT Bold Regular");font-style:normal;font-weight:400 900;font-display:swap}
-button,input,textarea{font-family:inherit}
+/* Let the main content and quiz cards grow with desktop screens. */
+@media (min-width: 1100px) {
+  .wrap, .nav .wrap { width: 90%; }
+  .hero { max-width: none; }
+  .hero h1 { max-width: 94%; font-size: clamp(72px, 6.4vw, 164px); }
+  .hero p { max-width: 48ch; font-size: clamp(20px, 1.42vw, 36px); }
+  .hero .hero-disclaimer { max-width: 65ch; font-size: clamp(14px, .85vw, 22px); }
+  .brand { font-size: clamp(24px, 1.55vw, 40px); }
+  .join-inline, .small, .eyebrow, .kicker, .hint, .navdetails, footer {
+    font-size: clamp(14px, .85vw, 22px);
+  }
+  .btn, .choice { font-size: clamp(16px, 1.12vw, 29px); padding: .9em 1.25em; }
+  .shell, .info { max-width: none; }
+  .quizbody, .padding { padding: clamp(30px, 3.2vw, 82px); }
+  .prompt, h2 { font-size: clamp(40px, 3vw, 77px); }
+  .photo-thumbs { grid-template-columns: repeat(3, clamp(118px, 10vw, 256px)); }
+  .photo-thumbs img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+}
 
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.55 "LWC Arial Rounded","Arial Rounded MT Bold","Trebuchet MS",ui-rounded,system-ui,sans-serif;color:var(--ink);background:var(--cream)}button{cursor:pointer;font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}.mast{border-bottom:1px solid var(--line);background:var(--glacier)}.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:73px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.035em;color:var(--ink);text-decoration:none}.branddot{width:18px;height:18px;background:var(--teal);border-radius:50%;box-shadow:7px 0 0 var(--yellow);margin-right:8px}.quiet{color:var(--muted);font-size:12px}h1,h2,h3{font-family:"LWC Arial Rounded","Arial Rounded MT Bold","Trebuchet MS",ui-rounded,system-ui,sans-serif;letter-spacing:-.04em;font-weight:800}h1{font-size:clamp(47px,6vw,78px);line-height:1.05;max-width:660px;margin:19px 0 24px}.underline{box-shadow:inset 0 -.15em var(--yellow)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dark);font-weight:800}.hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:64px;padding:92px 0 95px}.lead{font-size:19px;line-height:1.65;max-width:530px;color:var(--navy)}.btn{background:var(--dark);color:var(--glacier);min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding:12px 25px;gap:30px;border:1px solid var(--dark);border-radius:14px;font-weight:750;text-decoration:none}.btn:hover{background:var(--navy)}.btn.light{background:var(--glacier);color:var(--dark)}.meta{display:flex;flex-wrap:wrap;gap:9px 23px;margin-top:24px;color:var(--muted);font-size:13px}.visual{border-radius:22px;background:var(--surface);border:1px solid var(--line);padding:34px;box-shadow:11px 11px var(--yellow)}.visual .top{display:flex;justify-content:space-between;gap:20px;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.visual .big{font:800 clamp(36px,3.6vw,52px)/1.12 "LWC Arial Rounded","Arial Rounded MT Bold","Trebuchet MS",ui-rounded,system-ui,sans-serif;letter-spacing:-.04em;margin:43px 0 20px}.visual p{font-size:15px;color:var(--navy)}.rule{display:flex;gap:7px;margin:34px 0 23px}.rule i{display:block;height:7px;flex:1;background:var(--teal)}.rule i:nth-child(3){background:var(--yellow)}.rule i:nth-child(4){background:var(--dark)}.trust{background:var(--glacier);border-block:1px solid var(--line)}.trust .wrap{display:grid;grid-template-columns:repeat(3,1fr)}.trust article{padding:23px 25px;border-right:1px solid var(--line)}.trust article:first-child{padding-left:0}.trust article:last-child{border:0}.trust b{font-size:15px}.trust p{color:var(--muted);font-size:13px;margin:5px 0 0}.quizarea{padding:91px 0 90px;background:var(--surface)}.sectiontop{text-align:center;max-width:700px;margin:0 auto 34px}.sectiontop h2{font-size:clamp(40px,5vw,59px);line-height:1.1;margin:14px 0}.sectiontop p{color:var(--muted)}.quiz{border-radius:18px;overflow:hidden;background:var(--glacier);border:1px solid var(--line);max-width:790px;margin:auto;box-shadow:0 17px 33px #1d605013}.qhead{display:flex;justify-content:space-between;align-items:center;padding:16px 30px;font-size:13px;border-bottom:1px solid var(--line);gap:10px}.qhead span{color:var(--muted)}.track{height:5px;background:var(--surface)}.fill{width:0;height:100%;background:var(--teal);transition:width .2s}.qbody{min-height:400px;padding:41px 46px 43px}.qbody h3{font-size:clamp(32px,4vw,46px);line-height:1.15;margin:14px 0}.hint{color:var(--muted);font-size:14px;margin:0 0 24px}.choices{display:grid;gap:10px}.choice{border-radius:12px;background:var(--glacier);border:1px solid var(--line);min-height:64px;width:100%;padding:13px 17px;display:flex;text-align:left;align-items:center;gap:16px;color:var(--ink);transition:background .16s,border-color .16s}.choice:hover{background:var(--surface);border-color:var(--teal)}.choice.selected{background:var(--line);border-color:var(--dark)}.letter{border-radius:9px;border:1px solid var(--line);min-width:33px;height:33px;display:grid;place-items:center;color:var(--dark);font-size:12px;font-weight:800}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:27px;gap:13px}.back{border:0;background:none;color:var(--dark);font-weight:750;padding:8px 0}.note{color:var(--muted);font-size:12px}.disclosure{max-width:790px;margin:16px auto 0;color:var(--navy);font-size:13px}.resultlead{font-size:18px;color:var(--navy);line-height:1.65}.paper{background:var(--surface);border-left:4px solid var(--teal);padding:17px 21px;margin:21px 0}.paper.alt{background:var(--lemon);border-color:var(--lemon)}.paper p{margin:7px 0 0;color:var(--navy)}.tag{display:inline-block;background:var(--lemon);padding:6px 11px;font-size:12px;font-weight:800}.shares{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}.fine{font-size:13px;color:var(--muted)}.about{padding:77px 0 85px}.about h2{font-size:45px;margin:14px 0 32px}.faqs{display:grid;grid-template-columns:1fr 1fr;gap:26px 55px}.faqs article{border-top:1px solid var(--line);padding-top:15px}.faqs h3{font:750 16px "LWC Arial Rounded","Arial Rounded MT Bold","Trebuchet MS",ui-rounded,system-ui,sans-serif;margin:0 0 9px;letter-spacing:0}.faqs p{font-size:14px;color:var(--muted);margin:0}@media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding:65px 0}.trust .wrap{grid-template-columns:1fr}.trust article,.trust article:first-child{border-right:0;border-bottom:1px solid var(--line);padding:18px 0}.trust article:last-child{border:0}.faqs{grid-template-columns:1fr}}@media(max-width:550px){.mast .wrap{min-height:67px}.quiet{max-width:115px;text-align:right}h1{font-size:52px}.lead{font-size:17px}.visual{padding:24px;box-shadow:7px 7px var(--yellow)}.quizarea{padding:67px 0}.qhead{padding:14px 19px}.qbody{padding:30px 21px 34px}.qbody h3{font-size:33px}.sectiontop h2{font-size:42px}.about h2{font-size:38px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+.segments { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.segments .question-step {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  color: var(--ink, var(--navy));
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 750;
+}
+.segments .question-step.is-answered { background: var(--light, var(--soft)); border-color: var(--dark); }
+.segments .question-step[aria-current="step"] {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+.segments .question-step:disabled { opacity: .55; }
+.segments .question-step:focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .segments { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+}
 
-/* v0.9 DRAFT — minimal editorial redesign; preserves quiz functionality */
+.segments { height: auto; align-items: stretch; margin-bottom: 22px; }
+.segments .question-step:not(:disabled):hover { box-shadow: inset 0 0 0 2px currentColor; }
+.segments .question-step:not(:disabled):active { transform: scale(.94); }
+@media (max-width: 600px) {
+  .segments { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+}
 
-body{background:var(--glacier);font-size:16px}
-.wrap{width:min(980px,calc(100% - 44px))}
-.mast{background:var(--glacier);border-bottom:1px solid var(--line)}
-.mast .wrap{min-height:68px}
-.branddot{width:12px;height:12px;box-shadow:5px 0 0 var(--yellow);margin-right:5px}
-.hero{display:block;text-align:center;max-width:770px;margin:auto;padding:96px 0 84px}
-.hero>div:first-child{max-width:770px;margin:auto}
-.hero .eyebrow{font-size:11px;letter-spacing:.11em}
-.hero h1{font-size:clamp(43px,6.4vw,67px);line-height:1.09;max-width:760px;margin:22px auto 19px;letter-spacing:-.045em}
-.hero .lead{font-size:18px;max-width:550px;margin:0 auto 27px;line-height:1.6}
-.hero .meta{justify-content:center;margin-top:18px;font-size:12px}
-.hero .visual,.trust{display:none}
-.underline{box-shadow:inset 0 -.12em var(--yellow)}
-.btn{border-radius:12px;min-height:50px;gap:12px;padding:11px 24px;background:var(--navy);border-color:var(--navy);color:var(--glacier)}
-.btn:hover{background:var(--navy)}
-.quizarea{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0 80px}
-.sectiontop{margin-bottom:27px}
-.sectiontop .eyebrow{font-size:11px}
-.sectiontop h2{font-size:clamp(31px,4vw,43px);margin:10px 0 9px}
-.sectiontop p{font-size:15px;margin:0}
-.quiz{max-width:710px;box-shadow:none;border:1px solid var(--surface);border-radius:16px}
-.qhead{padding:18px 28px}
-.track{height:4px}
-.qbody{padding:36px 38px;min-height:400px}
-.qbody h3{font-size:clamp(27px,4vw,39px);line-height:1.18;letter-spacing:-.025em}
-.choices{gap:9px}
-.choice{border:1px solid var(--line);border-radius:10px;min-height:61px;transition:background .13s,border-color .13s}
-.choice:hover{background:var(--surface)}
-.choice.selected{background:var(--surface)}
-.letter{border:0;background:var(--surface);border-radius:7px;min-width:31px;height:31px}
-.about{padding:64px 0 78px}
-.about h2{font-size:clamp(30px,4vw,39px);margin:12px 0 27px}
-.faqs{gap:23px 38px}
-.faqs article{padding-top:17px}
-.paper{background:var(--surface);border-left-width:3px}
-.paper.alt{background:var(--lemon)}
-@media(max-width:800px){.hero{padding:70px 0 67px}.quizarea{padding:55px 0 65px}.qbody{padding:29px 24px;min-height:360px}}
-@media(max-width:560px){.wrap{width:calc(100% - 36px)}.hero{padding:60px 0 59px}.hero h1{font-size:clamp(38px,11vw,52px)}.hero .lead{font-size:16px}.hero .meta{gap:5px 13px}.qbody{padding:26px 19px}.qhead{padding:14px 19px}.about{padding:56px 0}.faqs{grid-template-columns:1fr}.choice{padding:13px 12px}.sectiontop h2{font-size:31px}}
-
-.btn:hover { background: var(--lemon); color: var(--navy); }
-.choice.selected { background: var(--lemon); border-color: var(--navy); }
-button:focus-visible, a:focus-visible { outline: 3px solid var(--navy); }
-</style><link rel="stylesheet" href="navbar.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="hero.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="editorial-spread.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="tasting-strip.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="quiz.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="results.css?v=kitchen-table-fidelity"><link rel="stylesheet" href="footer.css?v=kitchen-table-fidelity"></head><body>
-<header id="top" class="study-masthead">
-  <a href="./" class="study-wordmark"><span class="study-citrus" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 4a12 12 0 1 1-12 22l12-11z"/><path d="m17 15 8-6m-8 6 11 3m-11-3 5 11m-5-11-1 13"/></svg></span>Everyday Food Study</a>
-  <details class="study-about">
-    <summary>About the study <span class="study-chevron" aria-hidden="true"></span></summary>
-    <p>A short quiz about everyday food choices. This research preview uses your answers in this browser to show your result.</p>
-  </details>
-</header>
-<main>
-<section id="food-hero" class="food-hero" aria-labelledby="food-hero-title">
-  <img class="food-hero-photo" src="assets/through-the-pass.webp" alt="" fetchpriority="high">
-  <div class="food-hero-copy">
-    <h1 id="food-hero-title">What do your food<br class="food-hero-break"> choices say about you?</h1>
-    <p>Eight quick questions about how you choose or prepare food.</p>
-    <button id="start-food-quiz" type="button"><span>Start the quiz</span><span class="food-hero-arrow" aria-hidden="true">→</span></button>
+.food-editorial {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center; min-height: clamp(430px, 38vw, 760px);
+  overflow: hidden; background: #fbf2e7; border-radius: 24px;
+}
+.food-editorial-copy { position: relative; z-index: 1; padding: clamp(22px, 4vw, 90px); padding-right: 0; }
+.food-editorial-copy .small { letter-spacing: .12em; font-weight: 800; color: #075a57; }
+.food-editorial .result-name { display: block; margin: .15em 0; color: #074c4a; font: 700 clamp(52px, 6vw, 150px)/.94 Georgia, serif; letter-spacing: -.06em; }
+.food-editorial-copy p { font-size: clamp(16px, 1.3vw, 30px); }
+.food-editorial-art { min-width: 0; align-self: stretch; position: relative; }
+.food-editorial-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+.food-editorial-art::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg,#fbf2e7,transparent 16%); pointer-events: none; }
+#resultCard:not(.hidden) .food-editorial-art img { animation: cards-in .75s ease-out; }
+#resultCard:has(.food-insights details:first-child[open]) .food-editorial-art img { transform: scale(1.05) rotate(-2deg); }
+#resultCard:has(.food-insights details:last-child[open]) .food-editorial-art img { transform: scale(1.08) rotate(2deg); }
+.food-insights { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.food-insights details { align-self: start; color: #134b48; background: #edf7f3; border-radius: 16px; }
+.food-insights details + details { background: #fff1cc; }
+.food-insights summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; padding: .65em 1.15em; cursor: pointer; font-weight: 800; font-size: clamp(16px,1.2vw,30px); color: white; background: #086960; border-radius: inherit; list-style: none; }
+.food-insights details + details summary { background: #945600; }
+.food-insights summary::after { content: "+"; }
+.food-insights details[open] summary::after { content: "−"; }
+.food-insights p { margin: 0; padding: 14px 18px; }
+@keyframes cards-in { from { opacity: .25; transform: translateX(7%) rotate(5deg); } to { opacity: 1; transform: none; } }
+@media (max-width: 680px) {
+  .food-editorial { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .food-editorial-copy { padding: 22px; }
+  .food-editorial-art { height: clamp(200px, 62vw, 360px); }
+  .food-editorial-art::before { background: linear-gradient(#fbf2e7,transparent 18%); }
+  .food-insights { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #resultCard:not(.hidden) .food-editorial-art img { animation: none; transition: none; }
+}
+</style>
+</head>
+<body><header class="nav"><div class="wrap"><div class="brand">Everyday Food Study</div><details class="navdetails"><summary>10 questions · 3 min <span aria-hidden="true">⌄</span></summary><div class="navpopup"><b>Explore your everyday food style.</b><p>Ten questions, a fun result, and a chance to compare with friends.</p><span>v0.3 DRAFT · Internal review</span></div></details></div></header>
+<section class="hero-outer"><section class="wrap hero" id="hero"><h1>What does the way you<br><span class="accent-word">eat say about you?</span></h1><p>From last-minute cravings to what happens in the kitchen, everyone has their own food story. What does yours look like?</p><div class="actions"><button class="btn hero-primary" id="soloBtn">Start the quiz <span aria-hidden="true">↗</span></button></div><button class="join-inline" id="groupBtn">Or join with others <span aria-hidden="true">↗</span></button><div class="hero-disclaimer">A short, playful food reflection and research quiz. Your result is just for fun, not a personality assessment. This preview does not submit answers online.</div></section></section>
+<section class="photo-keep" aria-label="Everyday food photography"><div class="wrap photo-inner"><div class="photo-caption"><span>REAL FOOD. EVERYDAY CHOICES.</span><p>Choosing it. Making it. Sharing it.</p></div><div class="photo-thumbs"><img src="marketing-food-photo-1.jpg" alt="Fresh berries in a bowl" loading="lazy"><img src="marketing-food-photo-2.jpg" alt="Roasted vegetables" loading="lazy"><img src="marketing-food-photo-3.jpg" alt="Ingredients being prepared" loading="lazy"></div></div></section>
+<main class="main" id="experience"><div class="wrap"><div class="shell">
+<section class="card hidden" id="quizCard"><div class="topbar"><span class="kicker" id="quizStage">CHOOSING FOOD</span><span class="small" id="qCount">Question 1 of 10</span></div><div class="segments" id="segments" role="group" aria-label="Quiz question navigation"></div><div class="quizbody"><div class="small" id="personLabel">Your answers</div><h2 class="prompt" id="qText" tabindex="-1"></h2><p class="hint" id="qHint"></p><div id="choices" class="choices"></div><div class="response" id="reaction" aria-live="polite"></div><div class="bottom"><button class="subtle" id="backBtn">← Back</button><button class="btn" id="nextBtn" disabled>Next question →</button></div></div></section>
+<section class="card hidden" id="groupRoom"><div class="padding stack"><span class="eyebrow">Join With Others · Concept preview</span><h2>Make food a group conversation.</h2><p class="small">Share a group invitation, answer on your own device, then compare the results that each person agrees to show.</p><div class="callout"><b>Your group invitation</b><p style="margin:7px 0"><code id="inviteUrl">https://example.com/everyday-food-study/group/FOOD42</code></p><button class="btn alt" id="copyInvite">Copy example link</button><p class="small">This is a demo link, not a working invitation. No live group or remote syncing is connected.</p></div><div class="stat">In the proposed live feature, friends could join through WhatsApp or Messenger and answer at the same time. Their shared results would appear on everyone's group page.</div><div class="actions"><button class="btn" id="startGroupQuiz">Take my 10 questions →</button><button class="btn alt" id="previewGroup">Preview group results</button></div></div></section>
+<section class="card hidden" id="resultCard"><div class="padding stack"><span class="eyebrow">YOUR FOOD STYLE REVEAL ✨</span><h2 id="resultTitle">Your food story has a plot twist.</h2><p class="small">A playful reflection of the answers you gave — not a scientific personality assessment.</p>
+<div class="food-editorial">
+  <div class="food-editorial-copy"><span class="small">YOUR EVERYDAY FOOD STYLE</span>
+    <span id="resultEmoji" hidden aria-hidden="true"></span>
+    <strong class="result-name" id="primaryTheme"></strong>
+    <p id="themeDetails"></p><div class="result-quote" id="resultQuote"></div>
   </div>
-</section>
-<section id="food-path-preview" class="editorial-spread" aria-labelledby="food-path-preview-title">
-  <div class="editorial-spread-inner">
-    <h2 id="food-path-preview-title">Two ways to take the quiz</h2>
-    <div class="editorial-spread-paths">
-      <article>
-        <img src="assets/table-choosing.webp" alt="" width="500" height="500" loading="lazy" decoding="async">
-        <div class="editorial-path-copy"><h3><button class="editorial-path-button" type="button" data-preview-path="customer">Choosing food<span aria-hidden="true">→</span></button></h3>
-        <p>How you decide what to eat, buy, or order.</p></div>
-      </article>
-      <article>
-        <img src="assets/table-preparing.webp" alt="" width="500" height="500" loading="lazy" decoding="async">
-        <div class="editorial-path-copy"><h3><button class="editorial-path-button" type="button" data-preview-path="preparer">Preparing food<span aria-hidden="true">→</span></button></h3>
-        <p>How you plan, cook, and get food ready.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-<section id="food-expectations" class="tasting-strip" aria-labelledby="food-expectations-title">
-  <div class="tasting-strip-grid">
-    <h2 id="food-expectations-title">What to expect</h2>
-    <div class="tasting-strip-item">
-      <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>8 questions</h3>
-    </div>
-    <div class="tasting-strip-item tasting-strip-account">
-      <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V5h14v12M3 17h18v2H3z"/></svg>No account needed</h3>
-    </div>
-    <div class="tasting-strip-item">
-      <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Your food style<br>at the end</h3>
-    </div>
-  </div>
-</section>
-<section id="quiz" class="quizarea" aria-label="Food choices quiz" hidden tabindex="-1"><div class="wrap"><div class="quiz"><div class="qhead"><strong id="stepLabel">Choose your path</strong><span id="pathLabel">Start here</span></div><div class="track"><div class="fill" id="fill"></div></div><div class="qbody" id="qbody" aria-live="polite"></div></div></div></section>
-<section class="about" hidden><div class="wrap"><div class="eyebrow">A little context</div><h2>More reflection than prediction.</h2><div class="faqs"><article><h3>Does this measure my actual personality?</h3><p>No. This short original quiz uses common personality themes such as curiosity, planning, social connection and familiarity. Its result is an invitation to reflect, not a validated personality score or diagnosis.</p></article><article><h3>Are there good or bad types?</h3><p>No. Every profile includes a strength and a possible blind spot. Nobody is ranked.</p></article><article><h3>Are my answers stored?</h3><p>No. They are held in page memory while the quiz is open and are not uploaded or recorded by this prototype.</p></article><article><h3>Who runs this study?</h3><p>The responsible organisation will be named before any public research begins. This draft does not invite real participants or collect their information.</p></article></div></div></section></main><footer id="study-footer" class="study-footer">
-  <div class="study-footer-brand">Everyday <span>Food</span> Study</div>
-  <div class="study-footer-info">
-    <button id="privacy-open" type="button" aria-haspopup="dialog">Answers stay in your browser</button>
-  </div>
-  <nav aria-label="Footer">
-    <a id="footer-about" href="#top">About the study</a>
-    <a href="#">Back to top <span aria-hidden="true">↑</span></a>
-  </nav>
-</footer>
-<dialog id="study-privacy" class="study-privacy" aria-labelledby="privacy-title">
-  <h2 id="privacy-title">Privacy in this preview</h2>
-  <p class="disclosure"><strong>Private prototype:</strong> answers are used only in this browser to show your result. They are not sent to a server. This prototype is not approved for public research; the research organiser must be identified truthfully and an appropriate privacy notice approved first. Please do not enter personal information.</p>
-  <form method="dialog"><button type="submit">Close</button></form>
-</dialog>
+  <div class="food-editorial-art" aria-hidden="true"><img src="result-food-cards.webp" alt=""></div>
+</div>
+<div class="food-insights">
+  <details><summary>Choosing</summary><p>When getting food, you mentioned <strong id="difficulty"></strong>.</p></details>
+  <details><summary>Preparing</summary><p>When preparing food, you mentioned <strong id="prepDifficulty"></strong>.</p></details>
+</div>
+<div class="note">Food-style names are for a fun conversation, not proof of personality or demand. Your experiences and challenges are the useful research signals.</div>
+<div class="actions"><button class="btn" id="shareResult">Share my food story ↗</button><button class="btn alt" id="viewGroup">Compare with my group</button><button class="btn alt" id="restart">Take it again</button></div>
+<hr class="divider"><div class="followups"><span class="eyebrow">ONE MORE THING… 👀</span><h3>Your food story doesn't end here.</h3><p class="small">We’ve seen how you choose and prepare food. Now we're curious about what you'd like to make easier.</p>
+<div class="question">What's one thing you'd love to make easier about everyday food?</div><div id="foodIssueOptions"></div>
+<div class="hidden" id="interestStep"><hr class="divider"><div class="question">Would you be curious to hear about new ideas that could improve everyday food experiences?</div><div id="foodInterestOptions"></div></div>
+<div class="interest-reveal hidden" id="interestReveal"><h3>Something interesting is cooking. 👀</h3><p>We're exploring food experiences and future ideas. Want to hear what comes next?</p><input class="input" type="email" placeholder="Your email address" disabled aria-label="Email address demo disabled"><label class="small" style="display:block;margin:13px 0"><input type="checkbox" disabled> I'd like to receive updates about future food-related research and experiences.</label><button class="btn yellow" disabled>Keep me in the loop →</button><p class="privacy-line">Preview only — email capture is disabled. Before launch, the real research organiser, purpose, privacy notice, consent and secure handling must be agreed.</p></div>
+<div class="hidden callout" id="noInterest" style="margin-top:12px">No pressure! Your food story is yours to keep or share. 💛</div>
+</div></div></section>
+<section class="card hidden" id="groupResults"><div class="padding stack"><span class="eyebrow">Join With Others · Group Results Preview</span><h2>Different food choices. One group conversation.</h2><p class="small">Each person would finish on their own device. Only the food-style snapshot they choose to share would appear here — not their private question-by-question answers.</p><div class="flex"><span class="live">DEMO — NOT LIVE-SYNCED</span><span class="small">Example group: FOOD42</span></div><div class="group-list" id="groupPeople"></div><div class="callout"><b>What everyone sees</b><p id="viewpoint" style="margin:8px 0">Group results from Person 1's view.</p><div class="flex"><button class="btn alt" id="switchView">Switch participant view</button><button class="btn alt" id="addMock">Simulate another friend joining</button></div></div><div class="actions"><button class="btn" id="startFromGroup">Take the quiz yourself</button><button class="btn alt" id="backToRoom">Back to group invite</button></div><div class="note">Technical dependency: real rooms, personal sessions, consented sharing, secure storage, and synchronization across devices would need to be built and approved by Jhon.</div></div></section>
+</div><div class="info"><article><h3>Why these questions?</h3><p>This concept combines choosing and preparing food. It draws on existing Marketing draft questions about price, time, trust, preparation, and food experiences, rather than unrelated general personality questions.</p></article><article><h3>Internal review only</h3><p>FSaA Marketing Department · v0.3 DRAFT · 11 December 2026. Floyd approval pending. No real responses are transmitted or retained by a server. Do not publish this file as live research.</p></article></div></div></main>
+<footer><div class="wrap"><span>FSaA | Marketing Department | Everyday Food Study | v0.3 DRAFT</span><span>Concept owner: FSaA Marketing Department · Approval pending · v0.3 engagement concept</span></div></footer>
 <script>
-(()=>{'use strict';
-const quizSection = document.getElementById('quiz');
-const studyAbout = document.querySelector('.study-about');
-document.getElementById('privacy-open').addEventListener('click', () => {
-  document.getElementById('study-privacy').showModal();
-});
-
-document.getElementById('footer-about').addEventListener('click', (event) => {
-  event.preventDefault();
-  studyAbout.open = true;
-  studyAbout.querySelector('summary').focus({preventScroll: true});
-  window.scrollTo({top: 0});
-});
-
-document.getElementById('start-food-quiz').addEventListener('click', startQuiz);
-document.querySelectorAll('[data-preview-path]').forEach(button => {
-  button.addEventListener('click', () => {
-    startQuiz();
-    choosePath(button.dataset.previewPath);
-  });
-});
-
-function startQuiz() {
-  studyAbout.open = false;
-  document.getElementById('food-hero').hidden = true;
-  document.getElementById('food-path-preview').hidden = true;
-  document.getElementById('food-expectations').hidden = true;
-  quizSection.hidden = false;
-  focusQuizHeading();
-}
-
-const types={explorer:{name:'The Curious Explorer',line:'You find energy in possibility.',strength:'You are open to surprises and tend to notice experiences that other people might overlook.',blind:'Sometimes novelty wins over what you actually need in the moment.',prompt:'When did trying something different last lead to a genuinely great experience?'},planner:{name:'The Thoughtful Planner',line:'You like to feel prepared before you decide.',strength:'You bring intention and care to your choices, often spotting important details early.',blind:'Looking for certainty can sometimes leave less room for spontaneity.',prompt:'When did a last-minute change turn out better than expected?'},connector:{name:'The Natural Connector',line:'For you, an experience is often about the people.',strength:'You pay attention to how other people feel and enjoy turning everyday moments into shared memories.',blind:'You may put other people\'s preferences ahead of your own more often than you notice.',prompt:'What is one food memory that matters more because of who you shared it with?'},comfort:{name:'The Grounded Comfort Seeker',line:'You know the value of what feels right.',strength:'You are good at recognising what gives you a sense of ease, familiarity and consistency.',blind:'Sticking with favourites can sometimes hide experiences you might also love.',prompt:'What familiar meal or ritual instantly makes a difficult day feel easier?'}};
-const common=[
-{q:'It is Friday evening. Which plan feels most like you?',opts:[['Trying somewhere you have never been','explorer'],['Checking the plan so the night runs smoothly','planner'],['Going wherever your favourite people want to go','connector'],['Picking the familiar place you already love','comfort']]},
-{q:'A friend suggests changing plans at the last minute. You think…',opts:[['That could be fun—why not?','explorer'],['I need a few details first','planner'],['As long as everyone is happy','connector'],['I liked our original plan','comfort']]},
-{q:'Which compliment would sound most like you?',opts:[['You are always up for something new','explorer'],['You think of everything','planner'],['You make people feel included','connector'],['You make things feel easy','comfort']]},
-{q:'You have one free afternoon. What sounds best?',opts:[['Discovering something new','explorer'],['Getting a few things organised','planner'],['Spending time with people close to you','connector'],['Enjoying a quiet favourite routine','comfort']]}
+'use strict';
+const $=id=>document.getElementById(id);
+const qs=[
+{section:'Choosing food',text:"When you're hungry but don't feel like cooking, what do you usually do?",hint:'Choose one or two. Your first choice is the one that fits best.',options:[['Order food for delivery','convenience','Delivery to the rescue! Sometimes the kitchen needs a day off. 🛵'],['Pick something up nearby','time','A quick food mission. In, out, and hopefully delicious! 🏃'],['Make something simple at home','practical','Low-effort cooking? That still counts as a win. 🍳'],['Eat whatever is already available','practical','The fridge has entered the chat. Surprise dinner! 🧊']]},
+{section:'Choosing food',text:'What frustrates you most when getting a meal?',hint:'Think about what actually happens, not your ideal meal.',options:[['The price adds up too quickly','cost','Your wallet has officially requested a meeting. 💸'],["I can't find something I really want",'choice','The menu is huge… yet nothing sounds right. Relatable. 😅'],["The quality isn't always consistent",'quality','Same order, different experience? Plot twist nobody asked for. 🍽️'],['It takes too long','time','The hunger clock is ticking. ⏳']]},
+{section:'Choosing food',text:'Think about the last meal you bought. What mattered most?',hint:'Use that real meal as your example.',options:[['The price','cost','Good food is great. Good value makes it sweeter. 💰'],['The taste or quality','quality','Your taste buds had the final vote. 👑'],['How quickly I could get it','time','Quick food, happy future-you. ⚡'],['Knowing what to expect','trust','No mystery-meal surprises, please! 🔎']]},
+{section:'Choosing food',text:'What would help you try food from somewhere unfamiliar?',hint:'Imagine a place you have never ordered from before.',options:[['A recommendation from someone I trust','trust','A trusted friend can be the best menu guide. 🤝'],['Clear photos and honest reviews','trust','Photos first. Detective mode: ON. 📸'],['A price that feels worth trying','cost','A sensible little food adventure. 💛'],['Clear information about ingredients and preparation','trust','Knowing what goes into your food matters. 🥬']]},
+{section:'Choosing food',text:'What matters most when someone else prepares your food?',hint:'You may choose up to two important things.',options:[['Trust and hygiene','trust','Peace of mind belongs on the menu, too. 🧼'],['Taste and quality','quality','Great taste is a pretty strong argument. 😋'],['A fair price','cost','Value matters — especially when someone else is cooking. 💷'],['Convenience','convenience','Less fuss, more food. We get the appeal. 🌟']]},
+{section:'Preparing food',text:'How often do you prepare food for people outside your household?',hint:'Choose one answer about your actual experience.',single:true,options:[['Several times a week','experience','That is quite a few meals to juggle! 🍲'],['About once a week','experience','A regular place on someone else’s menu. 🥘'],['Occasionally','experience','Every now and then, the apron comes out. 👩‍🍳'],['Never','none','Totally fine. You can still tell us what food preparation looks like for you. 🙂']]},
+{section:'Preparing food',text:'When you prepare food, what do people usually notice?',hint:'If you rarely cook for others, choose the last answer.',options:[['The taste or flavour','quality','Flavour gets a standing ovation. 👏'],['How it looks on the plate','presentation','A little plate presentation can steal the show. ✨'],['The portions','value','Nobody left wondering where dinner went. 🍛'],["I don't usually get feedback or don't cook for others",'none','No reviews required. This is research, not a cooking competition. 🙂']]},
+{section:'Preparing food',text:'What is hardest when you prepare food for other people?',hint:'Choose the challenge you have experienced, if any.',options:[['Finding enough time','time','The clock and the cooking pot are racing again. ⏱️'],['Paying for ingredients','cost','That shopping basket adds up fast. 🛒'],['Deciding what to make','choice','The classic question: what are we eating? 🤔'],['Different tastes or dietary needs','trust','One meal, many preferences — a real puzzle. 🧩'],["I don't prepare food for other people",'none','No problem. Your experience still matters. 💛']]},
+{section:'Preparing food',text:'Have people ever asked you to make food for them again?',hint:'Choose one answer. An invitation is not the same as a paid order.',single:true,options:[['Yes, often','experience','Encore! Someone asked for another serving. 🍽️'],['Yes, once or twice','experience','A small but memorable encore. 🎵'],['Not that I remember','none','No worries. Not every meal needs a sequel. 🍜'],["I haven't prepared food for others",'none','All good. This question might not apply to you. 🙂']]},
+{section:'Preparing food',text:'When preparing food for several people, what would concern you most?',hint:'If you have experience, think about what usually makes it difficult.',options:[['Getting everything ready on time','time','The countdown to dinner is very real. ⏰'],['Having enough ingredients','cost','Nothing like discovering the onions are gone. 🧅'],['Making something everyone enjoys','choice','Trying to please every palate is its own challenge. 🍲'],["I don't find it stressful or haven't done this",'none','Fair enough. Different kitchens, different experiences. 🙌']]}
 ];
-const paths={customer:{label:'Choosing food',specific:[
-{q:'You see an unfamiliar dish on a menu. What draws you in—or holds you back?',opts:[['I want to see what it tastes like','explorer'],['I check the ingredients and price first','planner'],['I ask what everyone else is getting','connector'],['I go back to my usual favourite','comfort']]},
-{q:'When choosing where to eat, what matters most?',opts:[['Discovering somewhere new','explorer'],['Being confident it fits my budget and plans','planner'],['Having a good time together','connector'],['Knowing I will enjoy it','comfort']]},
-{q:'You order a meal and it arrives differently from expected. What do you do?',opts:[['I am curious enough to give it a try','explorer'],['I compare it with what was described','planner'],['I check how everyone else feels about it','connector'],['I wish I had chosen my usual order','comfort']]},
-{q:'Which food moment would make the best story?',opts:[['A surprise discovery on a random day','explorer'],['A meal that went exactly as planned','planner'],['A table full of people laughing','connector'],['A familiar favourite after a tiring day','comfort']]}]},preparer:{label:'Preparing food',specific:[
-{q:'Someone gives you free rein to make dinner. Your first instinct?',opts:[['Experiment with a new idea','explorer'],['Make a plan and check what is needed','planner'],['Ask everyone what they would enjoy','connector'],['Cook the reliable favourite','comfort']]},
-{q:'Which part of preparing food do you enjoy most?',opts:[['Trying flavours or techniques','explorer'],['Getting every step just right','planner'],['Seeing people enjoy what I made','connector'],['The familiar rhythm of cooking','comfort']]},
-{q:'You realise an ingredient is missing. What happens next?',opts:[['I improvise with something unexpected','explorer'],['I adjust the recipe carefully','planner'],['I ask others what they would prefer','connector'],['I switch to a dish I know well','comfort']]},
-{q:'What makes a meal you prepared feel successful?',opts:[['I created something new','explorer'],['Everything worked as intended','planner'],['People felt cared for','connector'],['It was satisfying and familiar','comfort']]}]}};
-let path='',step=-1,answers=[];const el=document.getElementById('qbody'),sl=document.getElementById('stepLabel'),pl=document.getElementById('pathLabel'),fill=document.getElementById('fill');const questions=()=>[...paths[path].specific,...common];
-function focusQuizHeading() {
-  if (quizSection.hidden) return;
-  const heading = el.querySelector('h2');
-  heading.tabIndex = -1;
-  heading.focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:'instant'});
+const playfulReactions={"0": ["🛵 The kitchen has officially been given the night off. Fair enough. 😂", "🏃 A quick food mission? You are not waiting around for dinner.", "🍳 Five ingredients, one pan, and suddenly you are the chef.", "🧊 Fridge roulette! Tonight’s mystery meal has entered the chat. 😂"], "1": ["💸 Your wallet saw the total and said, “We need to talk.”", "😩 A hundred things on the menu and somehow none of them are THE thing.", "🎭 Same order, different experience? That plot twist was not requested.", "⏱️ Your stomach has submitted a formal complaint about the waiting time."], "2": ["💷 You checked the price before falling in love with the meal. Wise move.", "👑 Your taste buds were the judges, jury, and final decision.", "⚡ Fast food mission accomplished. Hunger never stood a chance.", "🔍 Surprise is fun. Mystery dinner? Not always."], "3": ["🤝 Trusted friend says it is good? That is a powerful endorsement.", "📸 Zooming into the food pictures like a detective. We see you.", "💸 An adventure, yes. A financial crisis, no thank you.", "🥬 Ingredients first. A little detail can save a lot of guessing."], "4": ["🧼 Delicious is important. Feeling safe eating it? Non-negotiable.", "😋 If it tastes amazing, the meal has already won some points.", "💰 Good food at a fair price? Music to your wallet’s ears.", "✨ Less effort getting the meal. More time actually enjoying it."], "5": ["🍲 You are practically running a mini food festival every week.", "🥘 A weekly kitchen appearance — your apron has a schedule.", "👩‍🍳 Occasional chef mode: activated when the moment calls for it.", "🙌 No cooking-for-others experience? Absolutely fine."], "6": ["👏 The flavour is getting an imaginary standing ovation.", "🎨 That plate said “camera eats first.”", "🍛 Generous portions? The plate understood the assignment.", "💛 No feedback yet? This is a quiz, not MasterChef."], "7": ["⏳ Cooking versus the clock: a rivalry for the ages.", "🛒 You grabbed five things and the grocery total chose violence.", "🤔 “What should I make?” The question that never retires.", "🧩 One person wants spicy. Another wants mild. Good luck, chef!", "💛 Not your experience? No problem — we are learning, not judging."], "8": ["🎤 Encore! Sounds like someone requested a repeat performance.", "🍽️ A little kitchen sequel — someone wanted that dish again.", "🙂 Not every meal needs a review section.", "🙌 No cooking for others yet? You can still tell us about your food world."], "9": ["⏰ Everything needs to finish together? Kitchen Olympics.", "🧅 The moment you discover the missing ingredient. Plot twist.", "🍲 Pleasing every taste bud at once? That is a real challenge.", "😎 No stress, or not your situation? We are not inventing kitchen drama."]};
+const themeNames={cost:'Cost and value',time:'Time and convenience',trust:'Trust and clarity',quality:'Taste and consistency',convenience:'Ease and convenience',practical:'Everyday practicality',choice:'Finding the right food',presentation:'Presentation',experience:'Preparing for others',value:'Portions and value'};
+let mode='solo',index=0,answers=[],person='You',viewIdx=0,mocks=3,myResult=null;
+function show(id){['quizCard','groupRoom','resultCard','groupResults'].forEach(s=>$(s).classList.toggle('hidden',s!==id));$('experience').scrollIntoView({behavior:'smooth',block:'start'});}
+function begin(m){mode=m;index=0;answers=Array.from({length:10},()=>[]);person=m==='group'?'Person 1':'You';show('quizCard');render();}
+function goToQuestion(questionIndex){
+ index=questionIndex;
+ render();
+ $('qText').focus({preventScroll:true});
+ $('segments').scrollIntoView({block:'nearest'});
 }
-
-function choosePath(nextPath) {
-  path = nextPath;
-  step = 0;
-  answers = [];
-  render();
+function renderQuestionNavigation(){
+ const firstUnanswered=answers.findIndex(picks=>!picks.length);
+ const buttons=qs.map((_,questionIndex)=>{
+  const answered=answers[questionIndex].length>0;
+  const current=questionIndex===index;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='question-step'+(answered?' is-answered':'');
+  button.textContent=questionIndex+1;
+  button.disabled=!current&&!answered&&questionIndex!==firstUnanswered;
+  button.setAttribute('aria-label','Question '+(questionIndex+1)+(answered?', answered':button.disabled?', locked':''));
+  if(current)button.setAttribute('aria-current','step');
+  button.onclick=()=>goToQuestion(questionIndex);
+  return button;
+ });
+ $('segments').replaceChildren(...buttons);
 }
-
-function render(){
-  quizSection.classList.toggle('choosing-perspective',step<0);
-  quizSection.classList.toggle('answering-question',step>=0 && step<8);
-  quizSection.classList.toggle('showing-result',step>=8);
-  if(step<0){
-    el.innerHTML=`<div class="perspective-layout">
-    <div class="perspective-intro"><h2>Which everyday experience feels closer to you?</h2><p>Pick the path that best fits how you want to take the quiz today.</p></div>
-    <button class="path-panel" data-path="customer">
-      <img src="assets/table-choosing.webp" alt="" width="500" height="500">
-      <span class="path-caption"><span><strong>Choosing food</strong><small>How you decide what to eat, buy, or order.</small></span> <span class="path-arrow" aria-hidden="true">→</span></span>
-    </button>
-    <button class="path-panel" data-path="preparer">
-      <img src="assets/table-preparing.webp" alt="" width="500" height="500">
-      <span class="path-caption"><span><strong>Preparing food</strong><small>How you plan, cook, and get food ready.</small></span> <span class="path-arrow" aria-hidden="true">→</span></span>
-    </button>
-    </div>`;
-    focusQuizHeading();
-    el.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>choosePath(b.dataset.path));return  }
-  if(step>=8){result();return;}
-  const items=questions();
-  const item=items[step];
-  el.innerHTML=`<div class="split-question">
-    <div class="split-question-label">
-      <div class="split-meta"><strong>Question ${step+1} of ${items.length}</strong><button class="back" id="change-path" type="button">Change path</button></div>
-      <div class="split-progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="${items.length}" aria-valuenow="${step+1}">
-        ${items.map((_,i)=>`<span aria-hidden="true" class="${i===step?'current':i<step?'completed':''}"></span>`).join('')}
-      </div>
-      <h2>${item.q}</h2>
-    </div>
-    <div class="split-responses">
-      <div class="choices">${item.opts.map((option,i)=>`<button class="choice${answers[step]===i?' selected':''}" data-i="${i}" aria-pressed="${answers[step]===i}"><span class="choice-indicator" aria-hidden="true"></span><span>${option[0]}</span></button>`).join('')}</div>
-      <div class="question-actions">
-        <button class="back" id="prev" type="button" ${step === 0 ? 'disabled' : ''}>← Previous</button>
-        <button id="next-question" type="button" ${answers[step] === undefined ? 'disabled' : ''}>${step === items.length - 1 ? 'See result' : 'Next'} <span aria-hidden="true">→</span></button>
-      </div>
-    </div>
-  </div>`;
-  focusQuizHeading();
-  document.getElementById('prev').onclick = () => { step--; render(); };
-  document.getElementById('change-path').onclick = () => { step = -1; render(); };
-  const next = document.getElementById('next-question');
-  next.onclick = () => {
-    if (answers[step] === undefined) return;
-    step++;
-    render();
-  };
-  const choices = el.querySelectorAll('[data-i]');
-  choices.forEach(button => {
-    button.onclick = () => {
-      answers[step] = Number(button.dataset.i);
-      choices.forEach(choice => {
-        const selected = choice === button;
-        choice.classList.toggle('selected', selected);
-        choice.setAttribute('aria-pressed', String(selected));
-      });
-      next.disabled = false;
-    };
-  });
-}
-
-function result(){sl.textContent='Your personality-style result';pl.textContent='Based on your eight choices';fill.style.width='100%';const qs=questions(),scores={explorer:0,planner:0,connector:0,comfort:0};answers.forEach((n,i)=>scores[qs[i].opts[n][1]]++);const ranking=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]);const primary=ranking[0],secondary=ranking[1],p=types[primary],tie=scores[primary]===scores[secondary];el.innerHTML=`<article class="market-poster">
-  <div class="market-poster-top">
-    <div class="market-poster-title">
-      <p>Your food style</p>
-      <h2 class="resulttitle${p.name.length>24?' resulttitle-long':''}">${p.name}</h2>
-      <strong>${p.line}</strong>
-    </div>
-  </div>
-  <div class="market-poster-body">
-    <img class="market-poster-art" src="assets/table-result.webp" alt="" width="484" height="484">
-  <div class="market-poster-insights">
-    <div><h3>What you bring</h3><p>${p.strength}</p></div>
-    <div><h3>Something to reflect on</h3><p>${p.prompt}</p></div>
-  </div>
-  <div class="market-poster-actions">
-    <button id="copy" type="button"><span aria-hidden="true">⧉</span> Copy result</button>
-    <button id="retry" type="button"><span aria-hidden="true">↻</span> Try again</button>
-  </div>
-  <p id="copyStatus" role="status"></p>
-  </div>
-  <details class="market-poster-details">
-    <summary>More about your result</summary>
-    <p>${scores[primary]} of your 8 choices matched this style. Your next closest style: ${types[secondary].name} (${scores[secondary]} choices). ${tie?'Two or more styles tied; the top title uses a consistent tie-break rule. ':''}This is a playful reflection, not a validated personality assessment.</p>
-    <p><strong>A possible blind spot:</strong> ${p.blind}</p>
-    <button class="back" id="switch">Try the other path →</button>
-  </details>
-</article>`;focusQuizHeading();document.getElementById('retry').onclick=()=>{path='';step=-1;answers=[];render()};document.getElementById('switch').onclick=()=>{path=path==='customer'?'preparer':'customer';step=0;answers=[];render()};document.getElementById('copy').onclick=async()=>{let text=`My food personality-style result: ${p.name}. ${p.line} (Everyday Food Study, reflective quiz—not a scientific test.)`;try{await navigator.clipboard.writeText(text);document.getElementById('copyStatus').textContent='Result copied.'}catch(e){document.getElementById('copyStatus').textContent='Copy is unavailable in this browser. You can select the result text manually.'}}}
-render();})();
+function render(){const q=qs[index],a=answers[index];$('quizStage').textContent=q.section.toUpperCase();$('qCount').textContent='Question '+(index+1)+' of 10';$('personLabel').textContent=person+' · '+(q.single?'Choose one answer':'Choose up to 2 answers');$('qText').textContent=q.text;$('qHint').textContent=q.hint;renderQuestionNavigation();$('choices').innerHTML='';q.options.forEach((o,j)=>{const b=document.createElement('button');b.className='choice'+(a.includes(j)?' selected':'');b.innerHTML='<span class="number">'+(j+1)+'</span><span></span>';b.lastChild.textContent=o[0];b.setAttribute('aria-pressed',a.includes(j));b.onclick=()=>select(j);$('choices').appendChild(b)});$('backBtn').textContent=index?'← Previous question':'← Start';$('nextBtn').textContent=index===9?'See my food snapshot →':'Next question →';$('nextBtn').disabled=!a.length;react();}
+function select(j){const q=qs[index],a=answers[index],at=a.indexOf(j);if(at>=0)a.splice(at,1);else if(q.single){answers[index]=[j]}else if(a.length<2){a.push(j)}else{a.splice(1,1,j)}render();}
+function react(){const a=answers[index],el=$('reaction');if(!a.length){el.classList.remove('show');el.replaceChildren();return}el.classList.add('show');const label=document.createElement('div');label.className='reaction-label';label.textContent=a.length>1?'DOUBLE TAKE! 👀':'THE FOOD CHAT SAYS…';const main=document.createElement('div');main.className='reaction-text';main.textContent=playfulReactions[index][a[0]];el.replaceChildren(label,main);if(a.length===2){const combo=document.createElement('div');combo.className='reaction-combo';combo.textContent='And another answer? '+playfulReactions[index][a[1]]+' Two things can be true!';el.appendChild(combo)}}
+const styleDescriptions={
+cost:['💸','The Value Hunter','You pay attention to what food costs and whether it feels worth it.','“A good meal is great. A good deal makes it even better.”'],
+time:['⚡','The Time Saver','When food takes too long, you notice. Everyday convenience matters to you.','“I came here to eat, not to start a waiting-room membership.”'],
+trust:['🔎','The Careful Chooser','Clear information and knowing what to expect showed up in your food decisions.','“A little reassurance makes the first bite much easier.”'],
+quality:['😋','The Taste Chaser','Taste and consistency kept coming up in your answers.','“If it tastes right, that is the main event.”'],
+convenience:['🛵','The Easy-Does-It Eater','You appreciate food choices that make your day feel simpler.','“Dinner should not need a project manager.”'],
+practical:['🍳','The Everyday Improviser','You often make the most of what is available.','“Somehow, the fridge always has a Plan B.”'],
+choice:['🧭','The Food Explorer','Finding something that really fits your mood or preferences matters to you.','“There has to be something good out there!”'],
+presentation:['🎨','The Plate Stylist','How food is presented stood out in what you selected.','“The plate is ready for its close-up.”'],
+value:['🍛','The Generous-Plate Fan','Portions and value stood out in your food experiences.','“A satisfying meal deserves a satisfying plate.”'],
+none:['🍽️','The Everyday Food Thinker','Your answers reflect a mix of everyday food experiences.','“There is no one right way to eat.”']};
+let foodIssue='',foodInterest='';
+function summary(){const scores={};qs.forEach((q,i)=>answers[i].forEach((j,k)=>{const tag=q.options[j][1];if(tag!=='none'&&tag!=='experience')scores[tag]=(scores[tag]||0)+(k===0?2:1)}));const ordered=Object.entries(scores).sort((a,b)=>b[1]-a[1]);const max=ordered.length?ordered[0][0]:'none';const tie=ordered.length>1&&ordered[0][1]===ordered[1][1];const style=tie?['🍽️','The Food Mix','You selected a mix of priorities rather than one clear favorite.','“One food mood? Why settle for just one?”']:styleDescriptions[max];const result={theme:style[1],emoji:style[0],description:style[2],quote:style[3],cost:qs[1].options[answers[1][0]][0],prep:qs[7].options[answers[7][0]][0]};myResult=result;return result;}
+function result(){
+ document.querySelectorAll(".food-insights details").forEach(detail=>detail.open=false);
+ const r=summary();$('primaryTheme').textContent=r.theme;$('resultEmoji').textContent=r.emoji;$('themeDetails').textContent=r.description;$('resultQuote').textContent=r.quote;$('difficulty').textContent=r.cost;$('prepDifficulty').textContent=r.prep;$('viewGroup').classList.toggle('hidden',mode!=='group');$('resultTitle').textContent=mode==='group'?'Person 1, your food story is ready!':'Well, look what’s on your plate!';foodIssue='';foodInterest='';buildFollowups();show('resultCard');}
+function renderFollowOptions(target,options,selected,onChange){const parent=$(target);parent.replaceChildren();options.forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='follow-option'+(selected===value?' chosen':'');b.textContent=label;b.setAttribute('aria-pressed',selected===value?'true':'false');b.onclick=()=>onChange(value);parent.appendChild(b)})}
+function buildFollowups(){const issueOptions=[['finding','🍽️ Finding food I actually want'],['saving','💸 Saving time or money'],['preparing','🍳 Preparing food for other people'],['trying','🧭 Trying something different'],['none','🙂 Nothing right now']];renderFollowOptions('foodIssueOptions',issueOptions,foodIssue,v=>{foodIssue=v;foodInterest='';buildFollowups()});$('interestStep').classList.toggle('hidden',!foodIssue);if(foodIssue){renderFollowOptions('foodInterestOptions',[['yes','✨ Yes, I’m curious!'],['maybe','👀 Maybe — tell me more'],['no','Not right now']],foodInterest,v=>{foodInterest=v;buildFollowups()})}$('interestReveal').classList.toggle('hidden',!(foodInterest==='yes'||foodInterest==='maybe'));$('noInterest').classList.toggle('hidden',foodInterest!=='no');}
+function group(){show('groupResults');const samples=[['Person 2','Taste and consistency'],['Person 3','Time and convenience'],['Person 4','Trust and clarity'],['Person 5','Cost and value'],['Person 6','Finding the right food'],['Person 7','Everyday practicality']];let people=[['Person 1',myResult?myResult.theme:'Still answering']].concat(samples.slice(0,mocks).map(x=>x));$('groupPeople').innerHTML='';people.forEach((p,i)=>{const d=document.createElement('div');d.className='person';const l=document.createElement('div');const name=document.createElement('b');name.textContent=p[0];const sub=document.createElement('span');sub.textContent=p[1];l.append(name,sub);const tag=document.createElement('span');tag.className='chip';tag.textContent=i===0&&myResult?'Your actual quiz result':i===0?'Waiting':'Illustrative result';d.append(l,tag);$('groupPeople').append(d)});$('viewpoint').textContent='Same shared group board — preview as '+people[viewIdx%people.length][0]+'.';}
+$('soloBtn').onclick=()=>begin('solo');$('groupBtn').onclick=()=>show('groupRoom');$('startGroupQuiz').onclick=()=>begin('group');$('previewGroup').onclick=group;$('backBtn').onclick=()=>{if(index){index--;render()}else if(mode==='group')show('groupRoom');else{['quizCard','groupRoom','resultCard','groupResults'].forEach(id=>$(id).classList.add('hidden'));$('hero').scrollIntoView({behavior:'smooth'});}};$('nextBtn').onclick=()=>{if(!answers[index].length)return;if(index===qs.length-1){const missing=answers.findIndex(picks=>!picks.length);if(missing<0)result();else goToQuestion(missing);}else{index++;render()}};$('restart').onclick=()=>begin(mode);$('viewGroup').onclick=group;$('backToRoom').onclick=()=>show('groupRoom');$('startFromGroup').onclick=()=>begin('group');$('switchView').onclick=()=>{viewIdx++;group()};$('addMock').onclick=()=>{if(mocks<6)mocks++;else mocks=1;group()};$('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText($('inviteUrl').textContent);$('copyInvite').textContent='Copied DEMO link';}catch{ $('copyInvite').textContent='Demo link shown above';}};$('shareResult').onclick=async()=>{if(!myResult)return;const t='My Everyday Food Study result: '+myResult.emoji+' '+myResult.theme+'. '+myResult.quote+' What does the way you eat say about you?';try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);$('shareResult').textContent='Snapshot copied ✓';}}catch{}};
 </script></body></html>
