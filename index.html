@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Everyday Food Study v0.24 DRAFT</title><meta name="author" content="FSaA Marketing Department"><meta name="robots" content="noindex,nofollow"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Everyday Food Study v0.33 DRAFT</title><meta name="author" content="FSaA Marketing Department"><meta name="robots" content="noindex,nofollow"><style>
 :root{--teal:#11B7C6;--deep:#0C8E9D;--ink:#233238;--yellow:#F5C400;--mint:#E7F6F7}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:var(--typeface);line-height:1.5}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.view{display:none;min-height:72vh}.view.active{display:block}.wrap{width:min(1050px,calc(100% - 32px));margin:auto}.home{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 12px;background:radial-gradient(circle at 15% 12%,#D9F4F5,transparent 43%),radial-gradient(circle at 90% 85%,#FFF9E8,transparent 40%),white}.micro{font-weight:900;letter-spacing:.1em;font-size:12px;color:var(--deep)}h1{font-size:clamp(39px,6vw,67px);line-height:1.08;margin:16px 0}h1 em{font-style:normal;color:var(--deep);text-decoration:underline;text-decoration-color:var(--yellow)}h2{font-size:clamp(26px,3vw,39px);line-height:1.2}.home p{max-width:630px;font-size:18px}.pills,.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}.pill{border-radius:30px;padding:7px 12px;background:var(--mint);font-size:12px}.btn{border:2px solid var(--deep);background:var(--deep);color:#fff;border-radius:40px;padding:13px 20px;min-height:52px;font-weight:900}.btn.yellow{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}.btn.outline{background:white;color:var(--deep)}.small{font-size:12px;color:#43585E}.panel{background:#FFF9E8;min-height:80vh;padding:32px 0}.quizgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.52fr);gap:20px;align-items:start}.card{background:white;border:1px solid #C5E5E7;border-radius:23px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 44px #105b4e13}.progress{display:flex;gap:5px;margin:14px 0 25px}.progress button{flex:1;height:9px;background:#e9f2f0;border-radius:50px}.progress .done{background:var(--teal)}.progress .now{background:var(--yellow)}.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #CEE6E7;border-radius:15px;min-height:60px;margin:10px 0;padding:12px;color:var(--ink)}.choice.active{border-color:var(--teal);background:#E7F6F7}.number{display:grid;place-items:center;border-radius:10px;background:var(--mint);height:34px;min-width:34px;font-weight:900}.rank{margin-left:auto;background:#D9F4F5;color:#233238;border-radius:15px;padding:5px;font-size:11px;white-space:nowrap}.reaction{display:none;background:#fff8d7;border:1px solid #f1dc7d;border-radius:15px;padding:15px;margin-top:18px;font-weight:850}.reaction.show{display:block}.navigation{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.visual{position:sticky;top:16px;border-radius:24px;background:linear-gradient(145deg,#11B7C6,#0C8E9D 60%,#0C8E9D);color:white;overflow:hidden;box-shadow:0 16px 35px #005d5d24}.visualcopy{padding:18px}.visualcopy h3{font-size:22px;margin:0 0 7px}.results{max-width:760px;margin:45px auto}.resultname{font-size:clamp(36px,6vw,59px);color:var(--deep);line-height:1.1;margin:14px 0}.quote{background:#fff6d5;border:1px solid #efdd87;padding:23px;border-radius:18px;font-size:21px;font-weight:900;margin:18px 0}footer{text-align:center;border-top:1px solid #d8e7e2;padding:18px;font-size:11px;color:#5b7774}
 @media(max-width:800px){.quizgrid{grid-template-columns:1fr}.visual{position:static;display:flex}.visualcopy{align-self:center}}@media(max-width:560px){.visual{display:block}.buttons .btn{width:100%}.navigation .btn{padding:11px;font-size:13px}}
@@ -252,20 +252,218 @@ body{font-synthesis:none}
 .group-board>.btn{margin:0 4px 8px 0}
 #groupImport summary{cursor:pointer;color:#0C8E9D;font-weight:700;margin:6px 0}
 </style><style>
+#answers .choice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px}
+#answers .choice-label{line-height:1.35}
+#answers .choice[data-rank="first"]{border:2px solid #B87300;background:#FFF2B9;box-shadow:0 2px 0 #EDD16B}
+#answers .choice[data-rank="second"]{border:2px solid #0C8E9D;background:#D9F4F5;box-shadow:0 2px 0 #A5DCDF}
+#answers .rank{font-size:clamp(.84rem,2vw,1rem);font-weight:700;padding:7px 12px;min-width:6.5rem;text-align:center;color:#233238;border-radius:8px}
+#answers [data-rank="first"] .rank{background:#F5C400}
+#answers [data-rank="second"] .rank{background:#0C7782;color:#fff}
+@media(max-width:500px){
+ #answers .choice{grid-template-columns:auto minmax(0,1fr)}
+ #answers .rank{grid-column:2;justify-self:start;margin-left:0;padding:5px 9px}
+}
+.result-prep-shell{width:min(100%,620px);margin-inline:auto;text-align:center;background:#FFFDF5}
+.result-prep-shell>.followup-chef{width:76px;margin:0 auto 10px}
+.result-prep-heading{font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.08;margin:0;color:#233238;text-wrap:balance}
+.result-prep-intro{margin:10px auto 18px;max-width:46ch;color:#43585E}
+.result-prep-panel{padding:clamp(13px,3vw,23px);border-radius:16px;text-align:left;background:#E7F6F7}
+.result-prep-panel h3{font-size:clamp(1.13rem,3vw,1.5rem);margin:3px 0 11px;line-height:1.21;color:#233238}
+.result-prep-panel h3:focus{outline:none}
+.result-prep-panel .finish-progress{margin:0;color:#0A6C76}
+#resultEmailForm{display:grid;gap:8px}
+#resultEmailForm input[type="email"]{width:100%;font:inherit;color:#233238;border:1px solid #0C8E9D;background:#fff;border-radius:10px;padding:10px}
+.update-consent{display:flex;align-items:flex-start;gap:8px}
+.update-consent input{height:17px;width:17px;flex:none;accent-color:#0C8E9D}
+#resultEmailForm .btn{justify-self:start}
+.result-prep-links{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0}
+.result-prep-links .finish-link{margin:0;padding:3px 0;text-decoration:underline;font-size:.95rem}
+.prep-note{font-size:.82rem;line-height:1.35;color:#43585E;margin:4px 0 0}
+</style><style>
+.personality-insights{margin:20px auto 0;background:#FFFDF5;text-align:left}
+.personality-insights h3{margin:0 0 8px;font-size:clamp(1.25rem,4vw,1.75rem);line-height:1.15;color:#233238}
+.personality-insights h4{margin:0 0 6px;font-size:1.04rem;color:#233238}
+.personality-insights p{margin:0;line-height:1.45}
+.personality-traits,.personality-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.personality-traits{margin:14px 0 16px}
+.personality-traits>div{padding:12px;background:#D9F4F5;border-radius:13px}
+.personality-traits>div:nth-child(2){background:#FFF1B9}
+.personality-evidence{padding:0;margin:7px 0 0;list-style:none}
+.personality-evidence li{display:grid;gap:5px;align-content:start;padding:10px;background:#F7F5E8;border-left:3px solid #0C8E9D;border-radius:9px}
+.personality-evidence span{font-size:.82rem;color:#43585E}
+.personality-evidence strong{line-height:1.25;color:#233238}
+@media(max-width:475px){.personality-traits,.personality-evidence{grid-template-columns:1fr}}
+</style><style>
+.efs-home-header{background:#fff;border-bottom:1px solid #23323816}
+.efs-home-header-inner{width:min(100% - 40px,1160px);margin:auto;min-height:64px;display:flex;align-items:center}
+.efs-wordmark{font-size:clamp(1.05rem,2.3vw,1.45rem);font-weight:700;letter-spacing:-.035em;color:#075A63}
+.efs-home-hero{isolation:isolate;position:relative;overflow:hidden;display:grid;place-items:center;min-height:clamp(535px,calc(100svh - 155px),880px);background:radial-gradient(ellipse at 77% 93%,#FFF0B8 0%,#FFF9E8 25%,transparent 57%),radial-gradient(ellipse at 30% 78%,#EBF8F7 0%,transparent 57%),#fff;padding:68px 20px 96px}
+.efs-home-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;left:0;width:clamp(75px,15vw,240px);aspect-ratio:1;background:linear-gradient(145deg,#0C8E9D,#11B7C6);border-radius:0 0 100% 0}
+.efs-home-hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;bottom:-54px;left:-12%;width:124%;height:clamp(76px,11vw,140px);border-radius:62% 45% 0 0 / 74% 67% 0 0;transform:rotate(-3deg);background:linear-gradient(100deg,#0C8E9D 8%,#11B7C6 46%,#F5C400 93%);box-shadow:0 -8px 0 #11B7C627,0 -16px 0 #F5C40025}
+.efs-home-content{width:min(100%,930px);margin:auto;text-align:center}
+.efs-home-content h1{margin:0 auto;color:#233238;font-size:clamp(2.65rem,6.1vw,5.625rem);line-height:1.04;letter-spacing:-.055em;text-wrap:balance}
+.efs-home-content h1 span{color:#08747F}
+.efs-home-content p{max-width:46ch;margin:20px auto 0;color:#43585E;font-size:clamp(1rem,2.05vw,1.32rem);line-height:1.5;text-wrap:pretty}
+.efs-home-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin:24px auto 10px}
+.efs-home-actions .btn{min-height:49px;padding:10px 21px;font-size:1rem}
+.efs-home-actions #group{background:#fff;color:#075A63;border-color:#0C8E9D}
+.efs-home-actions #group:hover{background:#E0F6F6}
+.efs-home-content small{display:block;margin-top:13px;color:#43585E;font-size:.85rem}
+@media(max-width:540px){
+ .efs-home-hero{min-height:clamp(495px,calc(100svh - 148px),690px);padding:76px 16px 84px}
+ .efs-home-hero::before{width:54px}
+ .efs-home-hero::after{bottom:-51px}
+ .efs-home-actions{gap:8px;margin-top:20px}
+ .efs-home-actions .btn{min-height:44px;padding:9px 13px;font-size:.87rem}
+}
+</style><style>
+:root{--golden-yellow:#F5C400;--warm-yellow:#F0B400;--cream:#FFF9E8;--white:#FFFFFF}
+.efs-wordmark{color:var(--ink)}
+.efs-home-content h1 span{color:var(--deep)}
+.efs-home-hero{background:radial-gradient(ellipse at 77% 93%,var(--cream) 0%,transparent 57%),radial-gradient(ellipse at 30% 78%,color-mix(in srgb,var(--teal) 10%,var(--white)) 0%,transparent 57%),var(--white)}
+.efs-home-actions #group{color:var(--ink);border-color:var(--deep)}
+.result-poster{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--golden-yellow) 34%,var(--white)),transparent 42%),var(--cream);border-color:var(--deep)}
+.result-mix{margin:10px 0 0;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--teal) 10%,var(--white));color:var(--ink)}
+.result-mix[hidden]{display:none}
+.result-mix figcaption{font-weight:700;font-size:.96rem;margin-bottom:10px}
+.result-donut{width:82px;aspect-ratio:1;display:grid;place-items:center;margin:0 auto 10px;border-radius:50%}
+.result-donut::after{content:"";width:57%;aspect-ratio:1;border-radius:50%;background:var(--white)}
+#foodMixLegend{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#foodMixLegend li{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:6px;line-height:1.23;font-size:.77rem}
+.mix-dot{width:8px;height:8px;border-radius:50%}
+.result-mix small{display:block;margin-top:8px;font-size:.69rem}
+@media(max-width:500px){.result-donut{width:72px}}
+</style><style>
+#result .reveal-wrap{max-width:990px;margin:clamp(12px,2vw,24px) auto}
+#result .result-poster{--result-pad:clamp(17px,3vw,34px);width:100%;padding:0;text-align:left;background:var(--white);border:1px solid #C5E5E7;box-shadow:0 12px 32px #23323815}
+.result-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,26%);gap:clamp(12px,3vw,35px);align-items:center;padding:clamp(18px,3vw,36px) var(--result-pad);background:radial-gradient(ellipse at 100% 100%,#0C8E9D 0%,transparent 62%),linear-gradient(115deg,#233238,#075A63);color:var(--white)}
+.result-hero .result-kicker{margin:0 0 11px;font-size:.85rem}
+.result-poster #resultName,.result-poster #resultPersonality{font-size:clamp(1.8rem,4.6vw,3.6rem)!important;line-height:1.05;letter-spacing:-.035em;overflow-wrap:anywhere;text-wrap:balance}
+.result-poster #resultName{max-width:none;margin:0;color:var(--white)}
+.result-hero #resultTagline{margin:12px 0 0;padding:0;border:0;border-radius:0;background:none;color:#FFF9E8;box-shadow:none;font-size:clamp(.97rem,1.9vw,1.36rem);line-height:1.3}
+.result-hero #resultTagline::before{content:none}
+.result-hero #resultChef{max-width:215px;border:3px solid var(--golden-yellow);box-shadow:0 6px 0 #23323845}
+.result-poster .personality-insights{margin:0;padding:clamp(17px,2.4vw,27px) var(--result-pad) 0;background:var(--white)}
+.result-poster #resultPersonality{margin:0 0 8px;color:#075A63}
+#personalityRead{font-size:clamp(1rem,1.6vw,1.16rem)}
+.result-poster .personality-traits,.result-poster .personality-evidence{gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.result-poster .personality-traits{margin:14px 0}
+.result-poster .personality-traits>div{padding:12px 15px}
+.result-poster .personality-traits>div:first-child{background:#075A63;color:var(--white)}
+.result-poster .personality-traits>div:first-child h4{color:#FFF9E8}
+.result-poster .personality-insights h4{font-size:clamp(1.05rem,1.7vw,1.23rem);line-height:1.2}
+.result-poster .personality-evidence li{padding:11px 13px;background:#E7F6F7;border-left-color:#0C8E9D}
+.result-poster .personality-evidence li:nth-child(even){background:#FFF9E8;border-left-color:#F0B400}
+.result-poster .personality-evidence span{font-size:.91rem;line-height:1.28}
+.result-poster .personality-evidence strong{font-size:1.08rem}
+.result-poster #groupResultMount{padding:0 var(--result-pad)}
+#result .result-poster .group-board{margin:16px 0 0;padding:14px;background:#FFF9E8}
+.result-card-bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px var(--result-pad);border-top:1px solid #DDEBEC;margin-top:16px}
+.result-card-bottom .result-actions{order:1;flex:none;display:flex;width:auto;margin:0;gap:8px}
+.result-card-bottom .result-actions .btn{flex:none;padding:10px 16px;font-size:1rem}
+.result-score-details{min-width:0;padding:8px 0;font-size:1rem;color:#075A63}
+.result-score-details summary{cursor:pointer}
+.result-score-details .result-mix{width:min(100%,320px)}
+.result-score-details #foodMixLegend li{font-size:.88rem}
+@media(max-width:480px){
+ .result-hero .result-kicker{font-size:.76rem}
+ .result-card-bottom{flex-direction:column}
+ .result-card-bottom .result-actions{order:0;width:100%}
+ .result-card-bottom .result-actions #share{flex:1}
+}
+
+#result .reveal-wrap:has(.result-personality-card){max-width:810px}
+#result .result-personality-card{
+  border:0;border-top:4px solid var(--deep);border-radius:0 0 18px 18px;
+  background:radial-gradient(ellipse at 100% 0%,#FFEEAA,transparent 57%),
+    radial-gradient(ellipse at 0% 85%,#E3F8F3,transparent 64%),#FFFCEE;
+}
+.result-poster.result-personality-card .result-hero{
+  grid-template-columns:clamp(76px,23vw,166px) minmax(0,1fr);
+  gap:clamp(12px,2.3vw,23px);
+  padding:clamp(18px,3.4vw,32px) var(--result-pad) 0;
+  color:var(--ink);background:none;
+}
+.result-personality-card .result-hero>div:first-child{display:contents}
+.result-personality-card .result-hero .result-kicker{grid-column:1/-1;justify-self:start;margin:0;font-size:.88rem}
+.result-poster.result-personality-card #resultName{
+  grid-column:1/-1;margin:0;color:var(--ink);text-wrap:pretty;
+  font-size:clamp(1.85rem,5.1vw,3.15rem)!important;line-height:1.1;
+}
+.result-personality-card .result-hero #resultTagline{
+  grid-column:2;grid-row:3;align-self:start;position:relative;
+  margin:0;padding:clamp(10px,2vw,18px);border:2px solid var(--teal);border-radius:15px;
+  background:#fff;color:var(--ink);font-size:clamp(1rem,2.5vw,1.42rem);font-weight:700;
+  box-shadow:0 3px 0 #11B7C622;
+}
+.result-personality-card .result-hero #resultTagline::before{
+  content:"";left:-8px;top:21px;background:white;
+}
+.result-personality-card .result-hero #resultChef{
+  grid-column:1;grid-row:3;align-self:start;border-color:var(--teal);
+  box-shadow:0 4px 0 var(--golden-yellow);
+}
+.result-personality-card .result-hero::after{
+  content:"✦";position:absolute;top:13px;right:var(--result-pad);
+  color:var(--deep);font-size:clamp(1.45rem,4vw,2.4rem);line-height:1;
+}
+.result-poster.result-personality-card .personality-insights{background:none;padding-top:clamp(23px,4vw,40px)}
+.result-poster.result-personality-card #resultPersonality{
+  font-size:clamp(1.28rem,3.2vw,1.87rem)!important;text-wrap:initial;letter-spacing:-.02em;color:#00766C;
+}
+.result-personality-card #personalityRead{font-size:clamp(1rem,2vw,1.16rem);line-height:1.48;max-width:67ch}
+.result-poster.result-personality-card .personality-traits{grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);margin:14px 0 0;gap:10px}
+.result-poster.result-personality-card .personality-traits>div{padding:clamp(13px,2vw,18px)}
+.result-poster.result-personality-card .personality-traits>div:first-child{background:linear-gradient(132deg,#00756D,#007D86);color:white}
+.result-poster.result-personality-card .personality-traits>div:nth-child(2){background:#EBF9FA}
+.result-personality-card .personality-traits h4{font-size:clamp(1.18rem,2.6vw,1.54rem);margin-bottom:7px}
+.result-personality-card .personality-traits strong{display:block;font-size:1.04rem;line-height:1.28;margin-bottom:5px}
+.result-personality-card .personality-traits p{font-size:1rem}
+.result-personality-card .personality-evidence{margin-top:9px;gap:10px}
+.result-fit[hidden]{display:none}
+.result-fit{margin:0;padding:14px var(--result-pad) 0}
+.result-fit legend{padding:0;font-size:1.03rem;font-weight:700;color:#00766C}
+.result-fit fieldset{border:0;padding:0;margin:0}
+.result-fit-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.result-fit-options button{background:white;color:#075A63;border:1px solid #0C8E9D;border-radius:999px;padding:6px 12px;font-size:.91rem}
+.result-fit-options button[aria-pressed="true"]{background:#075A63;color:white}
+.result-fit p{font-size:.91rem;color:#43585E;margin:6px 0 0}
+.result-fit p:empty{display:none}
+@media(max-width:485px){
+  .result-poster.result-personality-card .personality-traits{grid-template-columns:1fr}
+}
+ .quote-label{display:block;color:#075A63;font-size:.87em;margin-bottom:.22em}
+.result-personality-card .personality-traits h4{display:table;padding:5px 9px;border-radius:9px;max-width:100%}
+.result-personality-card .personality-traits>div:first-child h4{background:#075A63;color:white}
+.result-personality-card .personality-traits>div:nth-child(2) h4{background:#F5C400;color:#233238}
+.result-personality-card .personality-traits>div{height:auto;overflow-wrap:anywhere}
+
+/* Extend each backdrop to the viewport while keeping reading widths bounded. */
+.view.active{display:flow-root}
+#quiz{background:var(--cream)}
+#quiz .panel{background:transparent}
 #progress button{padding:0;min-width:0;min-height:44px;touch-action:manipulation}
 #progress button:disabled{cursor:default;opacity:.65}
 #progress button:focus-visible{outline:3px solid currentColor;outline-offset:2px;box-shadow:0 0 0 4px var(--deep)}
 @media(max-width:640px){#progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 16px;height:auto}}
 </style></head><body><main>
 <section id="home" class="view active">
-  <div class="wrap home">
-    <p class="study-name">Everyday Food Study</p>
-    <h1>What do your <em>food choices</em> say about you?</h1>
-    <p>Find your food personality in a quick quiz about how you choose and prepare food.</p>
-    <div class="pills"><span class="pill">7–10 quick questions</span><span class="pill">No account</span></div>
-    <div class="buttons"><button class="btn yellow" id="solo">Take the Quiz Solo →</button><button class="btn outline" id="group" aria-haspopup="dialog">Take the Quiz with Others</button></div>
+  <header class="efs-home-header">
+    <div class="efs-home-header-inner">
+      <span class="efs-wordmark">Everyday Food Study</span>
+    </div>
+  </header>
+  <div class="efs-home-hero">
+    <div class="efs-home-content">
+      <h1>What do your food choices <span>say about you?</span></h1>
+      <p>From what you do when you’re hungry to what ruins a good meal, your answers reveal your food personality.</p>
+      <div class="efs-home-actions">
+        <button class="btn yellow" id="solo" type="button">Take the quiz solo</button>
+        <button class="btn outline" id="group" type="button" aria-haspopup="dialog">Try with your friends</button>
+      </div>
+      <small>7–10 quick questions · No account needed</small>
+    </div>
   </div>
-
 </section>
 <section id="quiz" class="view"><div class="wrap panel"><div class="quizgrid"><div class="card"><div class="micro" id="sectionTitle"></div><p id="count" class="small"></p><div id="progress" class="progress" role="group" aria-label="Question navigation"></div><p id="skippedQuestions" class="progress-note small" hidden>Questions 7–9 are skipped on this path.</p><h2 id="question" tabindex="-1"></h2><p id="hint" class="small"></p><div id="answers"></div><div class="food-chat-slot"><div class="quiz-chef" id="quizChef" data-pose="welcome" aria-hidden="true"></div><div class="chat-announcer" aria-live="polite" aria-atomic="true"><div id="reaction" class="reaction"><div class="micro" id="chatLabel">FOOD CHAT</div><div id="reactionText"></div></div></div></div><div class="navigation"><button class="btn outline" id="back">← Back</button><button class="btn yellow" id="next" disabled>Next →</button></div></div><aside class="visual" aria-label="Photos related to your food choices"><div class="photo-stack" id="photoStack"><img id="photoMain" alt="Food photo related to the question" loading="eager"><img id="photoSecond" class="hidden" alt="Food photo related to the second choice" loading="lazy"><div id="photoChoiceLabels" class="photo-choice-labels" aria-hidden="true" hidden><span>1st choice</span><span>2nd choice</span></div><span id="photoFallback" class="photo-fallback hidden">Food photo unavailable</span></div><div class="visualcopy"><span class="photo-kicker">A LITTLE FOOD MOMENT</span><h3 id="visualTitle">Food moments</h3><p id="visualCaption">Choose an answer and watch this change.</p></div></aside></div></div></section>
 <section id="groupNameStep" class="view">
@@ -291,98 +489,139 @@ body{font-synthesis:none}
   <div class="wrap finish-wrap">
     <div class="card followup-card prep-card">
       <div class="quiz-chef followup-chef" data-pose="think" aria-hidden="true"></div>
-      <h2 id="prepTitle" tabindex="-1">Putting your result together…</h2>
-      <p>Two quick picks, then you can see your food personality.</p>
+      <h2 id="prepTitle" tabindex="-1">We’re working on your result…</h2>
+      <p>You can answer a couple of quick questions while you wait, or skip straight to your result.</p>
       <div class="prep-dots" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
   </div>
 </section>
 <section id="resultFollowup" class="view">
   <div class="wrap finish-wrap">
-    <div class="card followup-card">
-      <p class="prep-ribbon" id="followupPrepRibbon" hidden><span aria-hidden="true"></span> Your food personality is almost ready</p>
-      <div class="followup-heading">
-        <div class="quiz-chef followup-chef" data-pose="think" aria-hidden="true"></div>
-        <div>
-          <p class="finish-progress" id="followupProgress"></p>
-          <h2 id="followupTitle" tabindex="-1"></h2>
+    <div class="card result-prep-shell">
+      <div class="quiz-chef followup-chef" data-pose="think" aria-hidden="true"></div>
+      <h2 class="result-prep-heading">We’re working on your result…</h2>
+      <p class="result-prep-intro">You can answer a couple of quick questions while you wait, or skip straight to your result.</p>
+      <div class="result-prep-panel">
+        <p class="finish-progress" id="followupProgress"></p>
+        <h3 id="followupTitle" tabindex="-1"></h3>
+        <div class="followup-options" id="followupOptions"></div>
+        <div class="result-prep-links">
+          <button class="finish-link" type="button" id="followupBack">Back</button>
+          <button class="finish-link" type="button" id="skipFollowup">Skip to my result</button>
         </div>
+        <p class="prep-note">These steps are optional. Your result comes from your quiz answers.</p>
       </div>
-      <div class="followup-options" id="followupOptions"></div>
-      <button class="finish-link finish-back" type="button" id="followupBack">Back</button>
     </div>
   </div>
 </section>
 <section id="emailStep" class="view">
   <div class="wrap finish-wrap">
-    <div class="card finish-card">
-      <div class="finish-art" aria-hidden="true">
-        <img id="finishPizza" class="finish-dish finish-pizza" alt="">
-        <img id="finishSalad" class="finish-dish finish-salad" alt="">
-        <img id="finishMystery" class="finish-dish finish-mystery" alt="">
-        <span class="finish-question">?</span>
-      </div>
-      <div class="finish-content">
-        <p class="prep-ribbon"><span aria-hidden="true"></span> Your food personality is ready</p>
-        <p class="finish-progress" id="finishProgress">Quick follow-up · 3 of 3</p>
-        <h2 id="emailTitle" tabindex="-1">Want to hear what’s cooking next?</h2>
-        <p class="finish-teaser">Get occasional updates about new food ideas and future Everyday Food Study research.</p>
+    <div class="card result-prep-shell">
+      <div class="quiz-chef followup-chef" data-pose="cheer" aria-hidden="true"></div>
+      <h2 class="result-prep-heading">We’re working on your result…</h2>
+      <p class="result-prep-intro">You can answer a couple of quick questions while you wait, or skip straight to your result.</p>
+      <div class="result-prep-panel">
+        <p class="finish-progress" id="finishProgress">Step 3 of 3</p>
+        <h3 id="emailTitle" tabindex="-1">Be among the first to hear more</h3>
+        <p>We’re exploring ways to make everyday food easier. Leave your email if you’d like occasional updates from Everyday Food Study.</p>
         <form id="resultEmailForm" autocomplete="off">
           <label for="resultEmail">Email address</label>
           <input id="resultEmail" type="email" inputmode="email" placeholder="you@example.com" required aria-describedby="emailPreviewNote">
-          <button class="btn finish-primary" type="submit">Keep me in the loop</button>
-          <p id="emailPreviewNote" class="finish-note">Preview only. Use a sample email. Nothing is sent or saved.</p>
+          <label class="update-consent" for="resultEmailConsent">
+            <input id="resultEmailConsent" type="checkbox" required>
+            <span>I’d like to receive occasional updates from Everyday Food Study.</span>
+          </label>
+          <button class="btn yellow" type="submit">Keep me in the loop</button>
+          <p id="emailPreviewNote" class="prep-note">Draft preview. Use a test email. We clear it after this step.</p>
         </form>
-        <button class="finish-link finish-back" type="button" id="emailBack">Back</button>
-        <button class="finish-link finish-skip" type="button" id="skipEmail">See my free result →</button>
+        <div class="result-prep-links">
+          <button class="finish-link" type="button" id="emailBack">Back</button>
+          <button class="finish-link" type="button" id="skipEmail">Skip to my result</button>
+        </div>
+        <p class="prep-note">These steps are optional. Your result comes from your quiz answers.</p>
       </div>
     </div>
   </div>
 </section>
 <section id="result" class="view">
   <div class="wrap results reveal-wrap">
-    <div class="result-poster" id="resultPoster">
-      <div class="result-kicker">My food personality</div>
-      <span class="result-spark" aria-hidden="true">✦</span>
-      <h2 class="resultname" id="resultName" tabindex="-1"></h2>
-      <div class="result-chef-row">
-        <div id="resultChef" class="quiz-chef" data-pose="think" aria-hidden="true"></div>
-        <div class="result-voice">
-          <blockquote id="resultTagline"></blockquote>
-          <p id="resultPersonality"></p>
+    <article class="result-poster result-personality-card" id="resultPoster" aria-labelledby="resultName">
+      <header class="result-hero">
+        <div>
+          <p class="result-kicker">My food personality</p>
+          <h2 class="resultname" id="resultName" tabindex="-1"></h2>
+          <blockquote id="resultTagline"><span class="quote-label">Does this sound like you?</span><span id="resultQuote"></span></blockquote>
         </div>
-      </div>
-      <dl class="result-facts">
-        <div><dt>My Hungry Mode <span aria-hidden="true">🍜</span></dt><dd id="receiptHabit"></dd></div>
-        <div><dt>My Food Enemy <span aria-hidden="true">💀</span></dt><dd id="receiptDealbreaker"></dd></div>
-      </dl>
-      <p class="result-brand">Everyday Food Study</p>
-      <div class="result-confetti" id="resultConfetti" aria-hidden="true"></div>
-    </div>
-    <canvas id="resultCardImage" width="1080" height="1920" aria-hidden="true" hidden></canvas>
-    <div class="buttons result-actions">
-      <button class="btn yellow" id="share" type="button">Share</button>
-      <button class="btn outline" id="again" type="button">Try Again</button>
-    </div>
-    <div id="groupResultMount">
-      <section class="card group-board" id="groupBoard" hidden aria-labelledby="groupBoardTitle">
-        <h3 id="groupBoardTitle" tabindex="-1">Friends’ results</h3>
-        <p id="groupBoardHint">Ask your friends to send their group result links. Open each link to add their name and result here.</p>
-        <ul id="groupResults" aria-live="polite"></ul>
-        <button id="copyGroupResult" class="btn yellow" type="button" hidden>Copy my group result link</button>
-        <button id="addGroupPlayer" class="btn outline" type="button">Add a player on this device</button>
-        <details id="groupImport">
-          <summary>Paste a friend’s result link or code</summary>
-          <form id="groupImportForm" class="group-field">
-            <label for="groupImportValue">Friend’s result link or code</label>
-            <input id="groupImportValue" required autocomplete="off">
-            <button class="btn outline" type="submit">Add result</button>
-          </form>
-        </details>
-        <input id="groupShareFallback" aria-label="Group result link or code to copy" readonly hidden>
-        <p id="groupStatus" role="status"></p>
+        <div id="resultChef" class="quiz-chef" data-pose="think" aria-hidden="true"></div>
+      </header>
+      <section class="personality-insights" aria-labelledby="resultPersonality">
+        <h3 id="resultPersonality">What your food choices say about you</h3>
+        <p id="personalityRead"></p>
+        <div class="personality-traits">
+          <div>
+            <h4 id="strengthLabel">Your best food habit</h4>
+            <strong id="strengthHeadline"></strong>
+            <p id="personalityStrength"></p>
+          </div>
+          <div>
+            <h4 id="weaknessLabel">Your food weakness</h4>
+            <strong id="weaknessHeadline"></strong>
+            <p id="personalityFriction"></p>
+          </div>
+        </div>
       </section>
-    </div>
+      <div class="result-fit" id="resultFit">
+        <fieldset>
+          <legend>Think we got you right?</legend>
+          <div class="result-fit-options">
+            <button type="button" aria-pressed="false">That’s me</button>
+            <button type="button" aria-pressed="false">Kind of</button>
+            <button type="button" aria-pressed="false">Missed me</button>
+          </div>
+        </fieldset>
+        <p id="resultFitStatus" role="status"></p>
+      </div>
+      <div id="groupResultMount">
+        <section class="card group-board" id="groupBoard" hidden aria-labelledby="groupBoardTitle">
+          <h3 id="groupBoardTitle" tabindex="-1">Friends’ results</h3>
+          <p id="groupBoardHint">Ask your friends to send their group result links. Open each link to add their name and result here.</p>
+          <ul id="groupResults" aria-live="polite"></ul>
+          <button id="copyGroupResult" class="btn yellow" type="button" hidden>Copy my group result link</button>
+          <button id="addGroupPlayer" class="btn outline" type="button">Add a player on this device</button>
+          <details id="groupImport">
+            <summary>Paste a friend’s result link or code</summary>
+            <form id="groupImportForm" class="group-field">
+              <label for="groupImportValue">Friend’s result link or code</label>
+              <input id="groupImportValue" required autocomplete="off">
+              <button class="btn outline" type="submit">Add result</button>
+            </form>
+          </details>
+          <input id="groupShareFallback" aria-label="Group result link or code to copy" readonly hidden>
+          <p id="groupStatus" role="status"></p>
+        </section>
+      </div>
+      <div class="result-card-bottom">
+        <div class="buttons result-actions">
+          <button class="btn yellow" id="share" type="button">Share</button>
+          <button class="btn outline" id="again" type="button">Try Again</button>
+        </div>
+        <details class="result-score-details">
+          <summary>How we worked out your result</summary>
+          <div id="evidenceBlock">
+            <h4>Answers behind your result</h4>
+            <ul id="personalityEvidence" class="personality-evidence"></ul>
+          </div>
+          <figure class="result-mix">
+            <figcaption>What mattered most</figcaption>
+            <div class="result-donut" id="foodMixChart" aria-hidden="true"></div>
+            <ul id="foodMixLegend"></ul>
+            <small>Share of the points from your quiz answers</small>
+          </figure>
+        </details>
+      </div>
+      <div class="result-confetti" id="resultConfetti" aria-hidden="true"></div>
+    </article>
+    <canvas id="resultCardImage" width="1080" height="1920" aria-hidden="true" hidden></canvas>
   </div>
 </section>
 </main>
@@ -429,7 +668,7 @@ body{font-synthesis:none}
       <button type="button" id="startSharedQuiz" class="btn yellow quiz-share-start">Start My Quiz →</button>
     </div>
   </dialog>
-<footer>Everyday Food Study | v0.24 DRAFT | Approval pending · 16 December 2026
+<footer>Everyday Food Study | v0.33 DRAFT | Pending Floyd’s Review · 23 December 2026<br>FSaA Marketing Department · PCG-2 VALIDATE
 <details><summary>Version history</summary>
   <p>v0.8 DRAFT · 15 December 2026 · Short Food Chat and result preview.</p>
   <p>v0.9 DRAFT · 16 December 2026 · New opening, answer callbacks, shorter path and direct result reveal.</p>
@@ -448,6 +687,18 @@ body{font-synthesis:none}
   <p>v0.22 DRAFT · 16 December 2026 · Shorter result names, plain English and a share-ready chef card.</p>
   <p>v0.23 DRAFT · 16 December 2026 · Playful result cards and a paced reveal.</p>
   <p>v0.24 DRAFT · 16 December 2026 · Player names and a results list for quizzes with friends.</p>
+  <p>v0.25 DRAFT · 23 December 2026 · Clearer ranked choices and optional result follow-ups.</p>
+  <p>v0.26 DRAFT · 23 December 2026 · Food personality insights linked to your quiz answers.</p>
+  <p>v0.27 DRAFT · 23 December 2026 · Refined homepage and quiz entry.</p>
+  <p>v0.28 DRAFT · 23 December 2026 · Clay food matches and a breakdown of your quiz points.</p>
+  <p>v0.29 DRAFT · 23 December 2026 · Plain-English personality insights take the lead on the result card.</p>
+  <p>v0.30 DRAFT · 23 December 2026 · Removed the dish match from the result and its share image.</p>
+  <p>v0.31 DRAFT · 23 December 2026 · Unified the reveal, personality insights and sharing in one results card.</p>
+  <p>Personality Result Sample v0.1 DRAFT · 23 December 2026 · Dinner, Now sample for Floyd’s review.</p>
+  <p>Personality Result Sample v0.2 DRAFT · 23 December 2026 · Menu Detective sample based on the supplied mockup.</p>
+  <p>Personality Result Sample v0.3 DRAFT · 23 December 2026 · Clearer headline and everyday examples.</p>
+  <p>v0.32 DRAFT · 23 December 2026 · Integrated the new result card and plain-English copy into the full quiz.</p>
+  <p>v0.33 DRAFT · 23 December 2026 · Clearer chef quotes, stronger personality descriptions and highlighted result labels.</p>
 </details></footer>
 <script>'use strict';
 const qs=[
@@ -514,7 +765,7 @@ function start() {
   clearTimeout(prepTimer);
   preparedResult = null;
   followupAnswers.fill(null);
-  $('resultEmail').value = '';
+  $('resultEmailForm').reset();
   answers = qs.map(() => []);
   questionPath = qs.map((_, questionIndex) => questionIndex);
   result = null;
@@ -569,10 +820,12 @@ function render() {
     number.setAttribute('aria-hidden', 'true');
     number.textContent = optionIndex + 1;
     const text = document.createElement('span');
+    text.className = 'choice-label';
     text.textContent = label;
     button.append(number, text);
     if (!q.single && rank >= 0) {
       const badge = document.createElement('span');
+      button.dataset.rank = rank === 0 ? 'first' : 'second';
       badge.className = 'rank';
       badge.textContent = rank === 0 ? '1st choice' : '2nd choice';
       button.append(badge);
@@ -851,17 +1104,21 @@ function score() {
       if (styleNames[tag]) scores.set(tag, (scores.get(tag) || 0) + (rank === 0 ? 2 : 1));
     });
   });
-  const [lead, runner] = [...scores.entries()].sort((left, right) => right[1] - left[1]);
+  const scoreEntries = [...scores.entries()].sort((left, right) => right[1] - left[1]);
+  const [lead, runner] = scoreEntries;
   const [type, shortName] = styleNames[lead[0]];
   if (runner && lead[1] === runner[1]) {
-    const tiedNames = [...scores.entries()]
+    const topTags = [...scores.entries()]
       .filter(([, points]) => points === lead[1])
-      .map(([tag]) => styleNames[tag][1]);
+      .map(([tag]) => tag);
+    const tiedNames = topTags.map(tag => styleNames[tag][1]);
     return {
       type: tiedNames.length > 2 ? 'The Flexible Foodie' : tiedNames.join(' & '),
       desc: 'Your strongest food priorities came out even.',
       tag: lead[0],
       partner: runner[0],
+      topTags,
+      scoreEntries,
       mixed: true,
       detail: tiedNames.join(' · ')
     };
@@ -870,6 +1127,8 @@ function score() {
     type,
     desc: foodStyleInsights[lead[0]],
     tag: lead[0],
+    topTags: [lead[0]],
+    scoreEntries,
     mixed: false,
     detail: runner ? 'Another thing that mattered to you: ' + styleNames[runner[0]][1].toLowerCase() + '.' : ''
   };
@@ -887,16 +1146,16 @@ const foodStyleInsights = {
   value: 'Getting enough to eat.'
 };
 
-const resultArt = {
-  cost: ['price', 'The Deal Hunter', 'I check the prices before I catch feelings.'],
-  time: ['pickup', 'Dinner, Now', 'By the time you finish reading the menu, I’ve picked dinner.'],
-  trust: ['ingredients', 'The Menu Detective', 'I read the menu like there’s a quiz after dinner.'],
-  quality: ['taste', 'The First-Bite Judge', 'One bite in and I’m already planning my next visit.'],
-  convenience: ['delivery', 'Doorbell Dinner', 'My favourite kitchen sound is the doorbell.'],
-  practical: ['home-cooking', 'The Fridge Chef', 'One look in the fridge and suddenly I’m making a meal.'],
-  choice: ['menu', 'Still Looking', 'Give me a minute. I’m still on page one of the menu.'],
-  presentation: ['plating', 'Camera Eats First', 'Hold your forks. I need a photo.'],
-  value: ['portions', 'Team Big Plate', 'If there’s enough for tomorrow, I call that a win.']
+const resultPersonas = {
+  cost: 'The Deal Hunter',
+  time: 'Dinner, Now',
+  trust: 'The Menu Detective',
+  quality: 'The First-Bite Judge',
+  convenience: 'Doorbell Dinner',
+  practical: 'The Fridge Chef',
+  choice: 'Still Looking',
+  presentation: 'Camera Eats First',
+  value: 'Team Big Plate'
 };
 
 const resultWants = {
@@ -928,27 +1187,14 @@ const pairedResultNames = {
 };
 
 const pairPunchlines = {
-  'cost:quality':'My taste buds have big plans. My wallet has a vote.',
-  'cost:value':'If it fills me up and leaves me change, I’m telling everyone.',
+  'cost:quality':'I want it to taste good, and I want the price to be fair.',
+  'cost:value':'I’ll take a big plate if the price is right.',
   'quality:time':'If it’s ready fast and tastes this good, I’m getting it again.',
   'practical:time':'Give me a pan and ten minutes. Dinner’s sorted.',
-  'presentation:quality':'The camera gets the first look. I get the first bite.',
+  'presentation:quality':'That looks good. Let’s see if it tastes as good.',
   'time:trust':'I know what I want. Can I eat it now?'
 };
 
-const cardMoves = ['Delivery please', 'Grab food on the way', 'Quick meal at home', 'Raid the fridge'];
-const cardDealbreakers = ['A bill that hurts', 'Waiting forever', 'Food that tastes bad', 'The wrong order', 'Nobody picking dinner'];
-const personalityLines = {
-  cost: 'You check the price before you get attached to the meal.',
-  time: 'Once you’re hungry, five minutes feels like a whole hour.',
-  trust: 'You check what comes with the meal before you commit.',
-  quality: 'One good bite and you’re already thinking about who to bring next time.',
-  convenience: 'If dinner takes three apps and a phone call, you’re over it.',
-  practical: 'You can turn a fridge that looks empty into an actual dinner.',
-  choice: 'You know what you’re in the mood for as soon as you see it.',
-  presentation: 'Everyone has to wait for the photo before they can touch a fork.',
-  value: 'You spot the smallest plate on the table and hope it belongs to someone else.'
-};
 let savedCardFile = null;
 
 function posterLines(context, text, width) {
@@ -968,96 +1214,82 @@ function posterText(context, lines, x, y, spacing) {
   lines.forEach((line, offset) => context.fillText(line, x, y + offset * spacing));
 }
 
-function posterTag(context, title, text, x, y, width) {
-  context.beginPath();
-  context.roundRect(x, y, width, 152, 25);
-  context.fillStyle = '#D9F4F5';
-  context.fill();
-  context.fillStyle = '#233238';
-  context.font = '400 23px "Arial Rounded MT Bold", "Trebuchet MS", sans-serif';
-  context.fillText(title, x + 25, y + 43);
-  context.fillStyle = '#233238';
-  context.font = '400 32px "Arial Rounded MT Bold", "Trebuchet MS", sans-serif';
-  let lines = posterLines(context, text, width - 50);
-  if (lines.length > 2) {
-    context.font = '400 28px "Arial Rounded MT Bold", "Trebuchet MS", sans-serif';
-    lines = posterLines(context, text, width - 50);
-  }
-  posterText(context, lines, x + 25, y + 86, 29);
-}
-
 async function drawResultCard(card) {
   const canvas = $('resultCardImage');
   const context = canvas.getContext('2d');
-  const photo = new Image();
-  photo.src = answerPhotos[card.photo];
   const chef = new Image();
   const chefStyle = getComputedStyle($('resultChef'));
   chef.src = chefStyle.backgroundImage.slice(5, -2);
   const [chefX, chefY] = chefStyle.backgroundPosition.split(' ').map(parseFloat);
-  await Promise.all([photo.decode(), chef.decode(), document.fonts.load('400 36px "Arial Rounded MT Bold"')]);
+  await Promise.all([chef.decode(), document.fonts.load('400 36px "Arial Rounded MT Bold"')]);
   if (result !== card) return;
   const {width, height} = canvas;
 
   context.fillStyle = '#FFF9E8';
   context.fillRect(0, 0, width, height);
-  const photoHeight = 794;
-  const scale = Math.max(width / photo.naturalWidth, photoHeight / photo.naturalHeight);
-  context.save();
-  context.beginPath();
-  context.rect(0, 0, width, photoHeight);
-  context.clip();
-  context.drawImage(photo, (width - photo.naturalWidth * scale) / 2,
-    (photoHeight - photo.naturalHeight * scale) / 2, photo.naturalWidth * scale, photo.naturalHeight * scale);
-  const shade = context.createLinearGradient(0, 0, 0, 250);
-  shade.addColorStop(0, '#233238C9');
-  shade.addColorStop(1, '#23323800');
-  context.fillStyle = shade;
-  context.fillRect(0, 0, width, 250);
-  context.restore();
+  const header = context.createLinearGradient(0, 0, width, 545);
+  header.addColorStop(0, '#D9F4F5');
+  header.addColorStop(1, '#FFEEA8');
+  context.fillStyle = header;
+  context.fillRect(0, 0, width, 545);
 
   const font = '"Arial Rounded MT Bold", "Trebuchet MS", sans-serif';
-  context.fillStyle = '#FFFFFF';
+  context.fillStyle = '#233238';
   context.font = '400 35px ' + font;
   context.fillText('EVERYDAY FOOD STUDY', 72, 137);
   context.save();
   context.beginPath();
-  context.arc(846, 647, 148, 0, Math.PI * 2);
+  context.arc(760, 310, 176, 0, Math.PI * 2);
   context.fillStyle = '#FFF9E8';
   context.fill();
   context.clip();
   const spriteWidth = chef.naturalWidth / 4;
   const spriteHeight = chef.naturalHeight / 2;
   context.drawImage(chef, Math.round(chefX * 3 / 100) * spriteWidth,
-    Math.round(chefY / 100) * spriteHeight, spriteWidth, spriteHeight, 700, 501, 292, 292);
+    Math.round(chefY / 100) * spriteHeight, spriteWidth, spriteHeight, 586, 136, 348, 348);
   context.restore();
 
   context.beginPath();
-  context.roundRect(72, 737, 510, 90, 45);
+  context.roundRect(72, 505, 510, 90, 45);
   context.fillStyle = '#F5C400';
   context.fill();
   context.fillStyle = '#233238';
   context.font = '400 34px ' + font;
-  context.fillText('MY FOOD PERSONALITY', 111, 794);
+  context.fillText('MY FOOD PERSONALITY', 111, 562);
 
-  let titleSize = 118;
+  let titleSize = 100;
   let title;
   do {
     context.font = '400 ' + titleSize + 'px ' + font;
-    title = posterLines(context, card.type, 936);
-    if (title.length <= 2 && title.every(line => context.measureText(line).width <= 936)) break;
+    title = posterLines(context, card.headline, 936);
+    if (title.length <= 2) break;
     titleSize -= 4;
-  } while (titleSize > 54);
-  posterText(context, title, 72, 977, titleSize * 1.02);
+  } while (titleSize >= 58);
+  posterText(context, title, 72, 735, titleSize * 1.06);
 
+  context.font = '400 44px ' + font;
+  posterText(context, posterLines(context, '“' + card.tagline + '”', 936), 72, 965, 54);
+
+  context.beginPath();
+  context.roundRect(72, 1110, 936, 600, 35);
+  context.fillStyle = '#D9F4F5';
+  context.fill();
   context.fillStyle = '#233238';
-  context.font = '400 46px ' + font;
-  posterText(context, posterLines(context, '“' + card.tagline + '”', 936), 72, 1215, 57);
-  context.font = '400 37px ' + font;
-  posterText(context, posterLines(context, card.description, 936), 72, 1405, 48);
+  const insightWidth = 840;
+  let insightSize = 82;
+  let insight;
+  do {
+    context.font = '400 ' + insightSize + 'px ' + font;
+    insight = posterLines(context, card.description, insightWidth);
+    if (insight.length <= 3) break;
+    insightSize -= 4;
+  } while (insightSize >= 44);
+  const insightStart = 1234;
+  posterText(context, insight, 120, insightStart, insightSize * 1.08);
+  context.font = '400 36px ' + font;
+  posterText(context, posterLines(context, card.personalityRead, insightWidth),
+    120, insightStart + (insight.length - 1) * insightSize * 1.08 + 73, 45);
 
-  posterTag(context, 'MY HUNGRY MODE', card.move, 72, 1580, 455);
-  posterTag(context, 'MY FOOD ENEMY', card.dealbreaker, 551, 1580, 457);
   context.fillStyle = '#11B7C6';
   context.fillRect(72, 1780, 936, 4);
   context.fillStyle = '#233238';
@@ -1093,40 +1325,251 @@ function celebrateResult() {
   confettiTimer = setTimeout(() => stage.replaceChildren(), 1800);
 }
 
-function reveal() {
-  $('resultEmail').value = '';
-  result = preparedResult || score();
-  const [photo, title, tagline] = resultArt[result.tag];
-  const chosenDealbreakers = answers[finalQuestion].map(pick => cardDealbreakers[pick]);
-  let cardTitle = title;
-  let cardTagline = tagline;
-  let description = personalityLines[result.tag];
-  if (result.mixed && result.type === 'The Flexible Foodie') {
-    cardTitle = 'Depends What’s Cooking';
-    cardTagline = 'Ask me what I want for dinner and suddenly it’s a group project.';
-    description = 'You could eat almost anything until someone says “You pick.” Then the menu needs a second look.';
-  } else if (result.mixed) {
-    const key = [result.tag, result.partner].sort().join(':');
-    cardTitle = pairedResultNames[key];
-    if (key === 'cost:quality') description = 'You’ll talk about the first bite all night and still remember exactly what it cost.';
-    cardTagline = pairPunchlines[key] ||
-      'Give me ' + resultWants[result.tag] + ' and ' + resultWants[result.partner] + '. I’m in.';
+const foodProfiles = {
+  cost: {
+    headline: 'You check the price before you decide what to order.',
+    tagline: 'That looks good. Now show me the price.',
+    whatMatters: 'a meal that feels worth the price',
+    read: 'You’re the price checker. A dish can look great, but you still check what it costs. If it tastes good and the price is fair, you’d order it again.',
+    strengthHeadline: 'You can spot a good deal.',
+    strength: 'You can pick the dish that feels worth the money instead of letting the most expensive thing on the menu decide for you.'
+  },
+  time: {
+    headline: 'When you’re hungry, you pick the meal you can get soon.',
+    tagline: 'I’m hungry now. What can I get without a long wait?',
+    whatMatters: 'food you can get quickly',
+    read: 'You’re the quick picker. When you’re hungry, you’d rather choose something you can eat soon than spend your break waiting for food.',
+    strengthHeadline: 'You pick a meal that fits your time.',
+    strength: 'With only a short break, you can spot the option that gives you enough time to sit down and eat.'
+  },
+  trust: {
+    headline: 'Before you order, you want to know what you’re getting.',
+    tagline: 'What comes with that? I’d like to know before I order.',
+    whatMatters: 'knowing what to expect',
+    read: 'You feel better about a meal when you have a clear idea of what will come out. With a place you haven’t tried, a little more information can make the choice easier.',
+    strengthHeadline: 'You check before you choose.',
+    strength: 'If a menu leaves out a detail that matters to you, you can ask about it before the food arrives.'
+  },
+  quality: {
+    headline: 'How the food tastes can decide if you’d order it again.',
+    tagline: 'This tastes good. I’m ordering it again next time.',
+    whatMatters: 'food that tastes good',
+    read: 'You’re the taste tester. You remember the dish that made you want another bite. If it tastes different the next time, you might pick something else.',
+    strengthHeadline: 'You know when a dish is worth ordering again.',
+    strength: 'If you go back to a place you liked, you have the last meal to go on when you pick what to get.'
+  },
+  convenience: {
+    headline: 'You look for the easiest way to get dinner.',
+    tagline: 'If dinner can come to my door, I’ll open it.',
+    whatMatters: 'a meal that’s easy to get',
+    read: 'You like to keep dinner simple. On a busy day, you look for a meal you can get without another trip or a lot of work.',
+    strengthHeadline: 'You know where you can save yourself a trip.',
+    strength: 'When you don’t feel like cooking or going out, you can choose a meal that fits the day you’re having.'
+  },
+  practical: {
+    headline: 'You can make dinner with what you already have.',
+    tagline: 'Let me check the fridge before we order anything.',
+    whatMatters: 'using what you already have',
+    read: 'You’re the one who checks the fridge first. When there’s already food at home, you see what you can put together before you order anything.',
+    strengthHeadline: 'You make use of what’s there.',
+    strength: 'When the fridge is half empty, you can still start with what’s in it and see what goes together.'
+  },
+  choice: {
+    headline: 'What you want for dinner depends on what sounds good today.',
+    tagline: 'What do I want? Let me see what’s on the menu first.',
+    whatMatters: 'finding something you feel like eating',
+    read: 'What you wanted yesterday might do nothing for you today. Seeing the options gives you a chance to find the one you’d actually enjoy right now.',
+    strengthHeadline: 'You notice what you actually feel like eating.',
+    strength: 'If the first option doesn’t sound good, you can give another dish a fair look.'
+  },
+  presentation: {
+    headline: 'You notice how food looks before anyone takes a bite.',
+    tagline: 'Wait, look how nice that plate is!',
+    whatMatters: 'how the food looks',
+    read: 'You’re the one who notices the plate first. When you serve food, you care about how it looks when it reaches the table.',
+    strengthHeadline: 'You make a plate look inviting.',
+    strength: 'Even with a simple meal, you can see when moving things around on the plate gives each part a chance to stand out.'
+  },
+  value: {
+    headline: 'You pay attention to how much food is on the plate.',
+    tagline: 'Is that the whole plate, or is the rest still coming?',
+    whatMatters: 'getting enough food',
+    read: 'The size of a serving matters to you. When you’re cooking for others, how much goes on each plate can be one of the first things people notice.',
+    strengthHeadline: 'You notice whether there’s enough to go around.',
+    strength: 'If you’re serving several people, you can think about how to split the food before the last person gets what’s left.'
   }
-  Object.assign(result, {
-    type: cardTitle, photo, tagline: cardTagline, description,
-    move: cardMoves[answers[0][0]],
-    dealbreaker: chosenDealbreakers.join(' · ')
+};
+
+const foodWeaknesses = [
+  ['A high bill can spoil the meal.', 'If the food doesn’t feel worth what you paid, it’s hard to leave thinking you’d order it again.'],
+  ['Long waits get on your nerves.', 'When you’re already hungry, a long wait can spoil dinner before the first bite.'],
+  ['A good-looking plate can fool you.', 'The food looks great when it arrives. Then you take a bite and wish you’d ordered something else.'],
+  ['The wrong order can spoil your whole dinner.', 'You’ve spent all that time deciding what you want. Now you have to decide whether to send it back.'],
+  ['“I don’t mind” can make dinner take forever.', 'Everyone’s hungry, but someone has to finally say what you’re having.']
+];
+
+function pickedResultEvidence(topTags) {
+  const picks = questionPath.flatMap(questionIndex =>
+    answers[questionIndex].map((pick, rank) => {
+      const [label, tag] = qs[questionIndex].options[pick];
+      return {questionIndex, label, tag, rank};
+    })
+  ).filter(pick => styleNames[pick.tag]).sort((a, b) => a.rank - b.rank);
+  const evidence = [];
+  const add = pick => { if (pick && !evidence.includes(pick)) evidence.push(pick); };
+  for (const tag of topTags.slice(0, 2)) {
+    const matches = picks.filter(pick => pick.tag === tag);
+    add(matches.find(pick => evidence.every(item => item.questionIndex !== pick.questionIndex)) || matches[0]);
+  }
+  if (evidence.length === 1) {
+    add(picks.find(pick => pick.tag === topTags[0] && pick.questionIndex !== evidence[0].questionIndex) ||
+      picks.find(pick => pick.questionIndex !== evidence[0].questionIndex));
+  }
+  return evidence;
+}
+
+const mixLabels = {
+  cost:'Good value', time:'Getting food quickly', trust:'Knowing what to expect',
+  quality:'Great taste', convenience:'Getting food easily', practical:'Using what you have',
+  choice:'Finding something you fancy', presentation:'How it looks', value:'Getting a good portion',
+  other:'Other things that mattered'
+};
+
+function renderScoreBreakdown(card) {
+  const entries = card.scoreEntries || [];
+  const total = entries.reduce((sum, [, points]) => sum + points, 0);
+  const visible = entries.length <= 3 ? entries : [
+    ...entries.slice(0, 2),
+    ['other', entries.slice(2).reduce((sum, [, points]) => sum + points, 0)]
+  ];
+  const colors = ['#11B7C6', '#F5C400', '#0C8E9D'];
+  let previous = 0;
+  const stops = [];
+  $('foodMixLegend').replaceChildren(...visible.map(([tag, points], index) => {
+    const share = points / total * 100;
+    const end = index === visible.length - 1 ? 100 : previous + share;
+    stops.push(colors[index] + ' ' + previous + '% ' + end + '%');
+    previous = end;
+
+    const item = document.createElement('li');
+    const dot = document.createElement('span');
+    const label = document.createElement('span');
+    const value = document.createElement('strong');
+    dot.className = 'mix-dot';
+    dot.style.backgroundColor = colors[index];
+    dot.setAttribute('aria-hidden', 'true');
+    label.textContent = mixLabels[tag];
+    value.textContent = new Intl.NumberFormat('en-GB',{maximumFractionDigits:1}).format(share) + '%';
+    item.append(dot, label, value);
+    return item;
+  }));
+  $('foodMixChart').style.background = stops.length ? 'conic-gradient(' + stops.join(', ') + ')' : '';
+  $('foodMixChart').closest('figure').hidden = !total;
+}
+
+const menuDetectiveDetails = {
+  headline: 'Before you order, you want to know what’s in the meal.',
+  tagline: 'Does that come with rice? What’s in the sauce? Okay, I’ll have that.',
+  read: 'You’re happy to try a new place if you know what you’ll get. If the menu says “comes with a side,” you ask which one. A clear answer makes it easier to order.',
+  strengthHeadline: 'You catch details other people miss.',
+  strength: 'If the dish sounds good but the sauce doesn’t, you can ask for it on the side before the food comes out.',
+  weaknessHeadline: 'One question can turn into three.',
+  weakness: 'Everyone else has ordered. You’re still asking if the chicken is fried or grilled.',
+  evidence: [
+    {questionIndex:2, context:'What mattered last time you bought a meal', insight:'You wanted to know what the meal would be like before you ordered.'},
+    {questionIndex:3, context:'What would help you try a new place', insight:'Knowing what’s in the dish helps you try a place you haven’t eaten at before.'}
+  ]
+};
+
+function hasMenuDetectiveDetails(card) {
+  return card.tag === 'trust' && !card.mixed &&
+    answers[2]?.[0] === 3 && answers[3]?.[0] === 3;
+}
+
+const fitButtons = [...$('resultFit').querySelectorAll('button')];
+for (const button of fitButtons) {
+  button.addEventListener('click', () => {
+    for (const choice of fitButtons) choice.setAttribute('aria-pressed', String(choice === button));
+    $('resultFitStatus').textContent = 'Thanks. Your answer is marked above.';
   });
-  $('resultTagline').textContent = '“' + result.tagline + '”';
-  $('resultPersonality').textContent = result.description;
+}
+
+function profileForResult(card) {
+  const lead = foodProfiles[card.tag];
+  const tags = card.topTags;
+  const [weaknessHeadline, weakness] = foodWeaknesses[answers[finalQuestion][0]];
+  if (hasMenuDetectiveDetails(card)) return menuDetectiveDetails;
+  if (!card.mixed) return {...lead, weaknessHeadline, weakness};
+  if (tags.length > 2) {
+    const priorities = new Intl.ListFormat('en', {type:'conjunction'}).format(tags.map(tag => foodProfiles[tag].whatMatters));
+    return {
+      headline: 'Different things matter to you at different meals.',
+      tagline: 'Ask me what I want after I’ve seen what’s on the menu.',
+      read: 'Several things mattered just as much in your answers: ' + priorities + '. What you choose can depend on the meal in front of you.',
+      strengthHeadline: 'You can work with more than one option.',
+      strength: 'If one meal doesn’t fit, you can look for another that meets one of the other things you care about.',
+      weaknessHeadline,
+      weakness
+    };
+  }
+  return {
+    headline: 'You want ' + resultWants[card.tag] + ' and ' + resultWants[card.partner] + '.',
+    tagline: pairPunchlines[[card.tag, card.partner].sort().join(':')] ||
+      'Can I get ' + resultWants[card.tag] + ' and ' + resultWants[card.partner] + '? That sounds like my order.',
+    read: 'Both things mattered just as much in your answers. You might keep looking if a meal gives you one but you still want the other.',
+    strengthHeadline: lead.strengthHeadline,
+    strength: lead.strength,
+    weaknessHeadline,
+    weakness
+  };
+}
+
+function renderPersonalityInsights(card) {
+  const profile = card.profile;
+  $('resultFitStatus').textContent = '';
+  for (const choice of fitButtons) choice.setAttribute('aria-pressed', 'false');
+  $('personalityRead').textContent = profile.read;
+  $('strengthHeadline').textContent = profile.strengthHeadline;
+  $('weaknessHeadline').textContent = profile.weaknessHeadline;
+  $('personalityStrength').textContent = profile.strength;
+  $('personalityFriction').textContent = profile.weakness;
+  const evidence = profile.evidence?.map(pick => ({
+    ...pick, label: qs[pick.questionIndex].options[answers[pick.questionIndex][0]][0]
+  })) || pickedResultEvidence(card.topTags);
+  $('personalityEvidence').replaceChildren(...evidence.map(pick => {
+    const item = document.createElement('li');
+    const question = document.createElement('span');
+    const answer = document.createElement('strong');
+    const insight = document.createElement('span');
+    question.textContent = pick.context || qs[pick.questionIndex].text;
+    answer.textContent = '“' + pick.label + '”';
+    insight.textContent = pick.insight || 'This answer points to ' + foodProfiles[pick.tag].whatMatters + '.';
+    item.append(question, answer, insight);
+    return item;
+  }));
+}
+
+function reveal() {
+  $('resultEmailForm').reset();
+  document.querySelector('.result-score-details').open = false;
+  result = preparedResult || score();
+  const profile = profileForResult(result);
+  const type = result.mixed
+    ? result.topTags.length > 2 ? 'Depends What’s Cooking' : pairedResultNames[[result.tag, result.partner].sort().join(':')]
+    : resultPersonas[result.tag];
+  Object.assign(result, {
+    type, profile, tagline: profile.tagline, headline: profile.headline,
+    description: profile.strengthHeadline, personalityRead: profile.read
+  });
+  $('resultQuote').textContent = '“' + result.tagline + '”';
   savedCardFile = null;
-  $('resultName').textContent = result.type;
-  $('receiptHabit').textContent = result.move;
-  $('receiptDealbreaker').textContent = result.dealbreaker;
+  $('resultName').textContent = result.headline;
   $('resultChef').dataset.pose = {
     trust:'think', choice:'think', practical:'taste', presentation:'taste',
     quality:'taste', cost:'relieved', convenience:'relieved', time:'cheer', value:'cheer'
   }[result.tag] || 'welcome';
+  renderScoreBreakdown(result);
+  renderPersonalityInsights(result);
   show('result');
   showGroupResults();
   celebrateResult();
@@ -1237,9 +1680,9 @@ function openResultShare() {
 }
 
 function resultMessage() {
-  const summary = 'My Everyday Food Study result: ' + result.type + '. “' + result.tagline + '”';
+  const summary = 'My Everyday Food Study result: ' + result.headline + '. “' + result.tagline + '”';
   if (selectedShareKind() === 'card') {
-    return summary + '\nMy Hungry Mode: ' + result.move + '\nMy Food Enemy: ' + result.dealbreaker;
+    return summary + '\n' + result.personalityRead;
   }
   return 'My Everyday Food Study answers\n\n' + questionPath.map(questionIndex => {
     const question = qs[questionIndex];
@@ -1375,8 +1818,7 @@ const followupPrompts = [
 function showFollowup(step) {
   followupStep = step;
   const prompt = followupPrompts[step];
-  $('followupPrepRibbon').hidden = step === 0;
-  $('followupProgress').textContent = 'Quick follow-up · ' + (step + 1) + ' of 3';
+  $('followupProgress').textContent = 'Step ' + (step + 1) + ' of 3';
   $('followupTitle').textContent = prompt.question;
   $('followupOptions').replaceChildren(...prompt.choices.map((choice, choiceIndex) => {
     const button = document.createElement('button');
@@ -1387,9 +1829,6 @@ function showFollowup(step) {
     button.onclick = () => {
       followupAnswers[step] = choiceIndex;
       if (step === followupPrompts.length - 1) {
-        $('finishPizza').src = clayScenes.delivery;
-        $('finishSalad').src = clayScenes.plating;
-        $('finishMystery').src = clayScenes.taste;
         show('emailStep');
         $('emailTitle').focus({preventScroll: true});
       } else {
@@ -1432,9 +1871,10 @@ $('resultEmailForm').onsubmit = event => {
   event.preventDefault();
   reveal();
 };
+$('skipFollowup').onclick = reveal;
 $('skipEmail').onclick = reveal;
 $('emailBack').onclick = () => {
-  $('resultEmail').value = '';
+  $('resultEmailForm').reset();
   showFollowup(followupPrompts.length - 1);
 };
 
@@ -1446,7 +1886,7 @@ let groupPlayer = null;
 let namePlayerId = '';
 const memoryGroups = new Map();
 const allowedGroupResults = new Set([
-  ...Object.values(resultArt).map(art => art[1]),
+  ...Object.values(resultPersonas),
   ...Object.values(pairedResultNames),
   'Depends What’s Cooking'
 ]);
