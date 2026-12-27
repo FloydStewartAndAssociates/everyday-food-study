@@ -446,7 +446,10 @@ body{font-synthesis:none}
 #progress button:disabled{cursor:default;opacity:.65}
 #progress button:focus-visible{outline:3px solid currentColor;outline-offset:2px;box-shadow:0 0 0 4px var(--deep)}
 @media(max-width:640px){#progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 16px;height:auto}}
-</style></head><body><main>
+</style><meta name="rooms-api" content="https://fsaa-quiz-rooms.loydie319.workers.dev/rooms">
+<link rel="stylesheet" href="friends.css">
+<script src="friends.js"></script>
+</head><body><main>
 <section id="home" class="view active">
   <header class="efs-home-header">
     <div class="efs-home-header-inner">
@@ -581,6 +584,7 @@ body{font-synthesis:none}
         </fieldset>
         <p id="resultFitStatus" role="status"></p>
       </div>
+      <button id="friends-results" class="food" hidden>Compare with friends</button>
       <div id="groupResultMount">
         <section class="card group-board" id="groupBoard" hidden aria-labelledby="groupBoardTitle">
           <h3 id="groupBoardTitle" tabindex="-1">Friends’ results</h3>
@@ -1572,6 +1576,7 @@ function reveal() {
   renderPersonalityInsights(result);
   show('result');
   showGroupResults();
+  if (rooms.active) rooms.offer(result.type);
   celebrateResult();
   $('resultName').focus({preventScroll: true});
   const current = result;
@@ -1710,11 +1715,13 @@ function messageWithLink({text, url}) {
 }
 
 $('solo').onclick = () => {
+  rooms.reset();
   groupId = '';
   groupPlayer = null;
   start();
 };
-$('group').onclick = openQuizShare;
+const rooms = friendsRoom('food', () => { groupId = ''; groupPlayer = null; start(); });
+$('group').onclick = rooms.open;
 $('closeQuizShare').onclick = () => shareDialog.close();
 shareDialog.onclick = event => {
   if (event.target === shareDialog) shareDialog.close();
@@ -1793,7 +1800,8 @@ $('storyImage').onclick = () => {
 $('back').onclick = () => {
   const previous = questionPath[questionPath.indexOf(index) - 1];
   if (previous === undefined) {
-    if (groupPlayer) showGroupName(groupPlayer.name, groupPlayer.id);
+    if (rooms.active) { show('home'); rooms.open(); }
+    else if (groupPlayer) showGroupName(groupPlayer.name, groupPlayer.id);
     else {
       show('home');
       $('solo').focus({preventScroll: true});
