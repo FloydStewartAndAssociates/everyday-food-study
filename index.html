@@ -448,7 +448,7 @@ body{font-synthesis:none}
 @media(max-width:640px){#progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 16px;height:auto}}
 </style><meta name="rooms-api" content="https://fsaa-quiz-rooms.loydie319.workers.dev/rooms">
 <link rel="stylesheet" href="friends.css">
-<script src="friends.js"></script>
+<script src="friends.js?v=embed1"></script>
 </head><body><main>
 <section id="home" class="view active">
   <header class="efs-home-header">
@@ -585,6 +585,12 @@ body{font-synthesis:none}
         <p id="resultFitStatus" role="status"></p>
       </div>
       <button id="friends-results" class="food" hidden>Compare with friends</button>
+
+      <div id="study-return" hidden style="padding:25px 10px;text-align:center;background:#e6faf7;color:#053e40;border-radius:25px;margin:20px auto">
+        <h3>What could make dinner easier for you?</h3>
+        <p>Your study is complete. See how your result connects to LWC without answering any more questions.</p>
+        <button id="goLWC" type="button" class="btn yellow">Continue to LWC →</button>
+      </div>
       <div id="groupResultMount">
         <section class="card group-board" id="groupBoard" hidden aria-labelledby="groupBoardTitle">
           <h3 id="groupBoardTitle" tabindex="-1">Friends’ results</h3>
@@ -765,7 +771,9 @@ function show(id) {
   window.scrollTo(0, 0);
 }
 
+let studyOpted = false;
 function start() {
+  studyOpted = false;
   clearTimeout(prepTimer);
   preparedResult = null;
   followupAnswers.fill(null);
@@ -1720,7 +1728,22 @@ $('solo').onclick = () => {
   groupPlayer = null;
   start();
 };
-const rooms = friendsRoom('food', () => { groupId = ''; groupPlayer = null; start(); });
+// Only a same-origin review host can opt into the embedded return flow.
+let studyHost;
+try {
+  if (parent !== window && parent.foodStudyHost?.frame === window.frameElement) {
+    studyHost = parent.foodStudyHost;
+  }
+} catch { /* Standalone behaviour for cross-origin embeds. */ }
+const rooms = friendsRoom('food', () => { groupId = ''; groupPlayer = null; start(); }, studyHost);
+if (studyHost) {
+  $('study-return').hidden = false;
+  $('goLWC').onclick = studyHost.close;
+  window.getStudyOutcome = () => {
+    if (!$('result').classList.contains('active') || !result) return null;
+    return {keys: [...result.topTags], title: result.headline, opted: studyOpted};
+  };
+}
 $('group').onclick = rooms.open;
 $('closeQuizShare').onclick = () => shareDialog.close();
 shareDialog.onclick = event => {
@@ -1876,6 +1899,7 @@ $('followupBack').onclick = () => {
 };
 
 $('resultEmailForm').onsubmit = event => {
+  studyOpted = $('resultEmailConsent').checked;
   event.preventDefault();
   reveal();
 };

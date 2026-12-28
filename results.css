@@ -50,3 +50,33 @@
 @media (max-width: 650px) {
   .market-poster-actions { justify-content: flex-start; }
 }
+
+.result-portrait {
+  --portrait-color: #127a77;
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  place-items: center;
+  min-height: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 32%, #fff6cb, transparent 54%), color-mix(in srgb, var(--portrait-color) 23%, white);
+}
+.result-portrait::before, .result-portrait::after {
+  content: "";
+  position: absolute;
+  background: var(--portrait-color);
+}
+.result-portrait::before { inset: 16% 34% auto; aspect-ratio: 1; border-radius: 50%; }
+.result-portrait::after { inset: 53% 17% 10%; border-radius: 50% 50% 18% 18%; }
+.result-portrait > span { z-index: 1; margin-top: 22%; font-size: clamp(24px, 5vw, 86px); }
+.result-portrait[data-style="quality"], .result-portrait[data-style="presentation"] { --portrait-color: #a44b34; }
+.result-portrait[data-style="cost"], .result-portrait[data-style="value"] { --portrait-color: #96631b; }
+.result-portrait[data-style="time"], .result-portrait[data-style="convenience"] { --portrait-color: #507a36; }
+.result-portrait[data-style="trust"], .result-portrait[data-style="choice"] { --portrait-color: #725082; }
+.market-poster-details fieldset { margin: 1rem 0; border: 0; padding: 0; }
+.market-poster-details label { display: inline-flex; align-items: center; gap: .4rem; margin: .5rem .8rem 0 0; }
+.group-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.group-preview .result-portrait { width: min(100%, 160px); margin-bottom: .5rem; }
+.group-preview article > p { margin-top: .3rem; }

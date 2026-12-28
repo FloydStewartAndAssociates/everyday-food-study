@@ -1,4 +1,4 @@
-function friendsRoom(quiz, startQuiz) {
+function friendsRoom(quiz, startQuiz, host) {
   const api = ['localhost','127.0.0.1'].includes(location.hostname)
     ? 'http://127.0.0.1:8792/rooms'
     : document.querySelector('meta[name="rooms-api"]')?.content;
@@ -42,6 +42,7 @@ function friendsRoom(quiz, startQuiz) {
   function reset() {
     stop();
     dialog.close();
+    host?.invite(null);
     room = owner = pending = last = null;
     el('name').value = '';
     compare.hidden = el('main').hidden = true;
@@ -59,7 +60,7 @@ function friendsRoom(quiz, startQuiz) {
     }
     const link = location.origin+location.pathname+'#room='+room;
     if (location.href !== link) history.replaceState(null,'',link);
-    el('url').value = link;
+    el('url').value = host ? host.invite(room) : link;
     el('main').hidden = false;
     el('expiry').textContent = 'Closes '+new Date(data.expires).toLocaleString();
     const mine = data.entries.find(row=>row.mine);
