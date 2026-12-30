@@ -448,8 +448,87 @@ body{font-synthesis:none}
 @media(max-width:640px){#progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 16px;height:auto}}
 </style><meta name="rooms-api" content="https://fsaa-quiz-rooms.loydie319.workers.dev/rooms">
 <link rel="stylesheet" href="friends.css">
-<script src="friends.js?v=embed1"></script>
-</head><body><main>
+<script src="friends.js?v=retry1"></script>
+<script>
+if(['localhost','127.0.0.1'].includes(location.hostname)){
+ const local=document.createElement('script')
+ local.src='/signup.js'
+ Object.assign(local.dataset,{'brand': 'everyday-food-study', 'form': 'resultEmailForm', 'note': 'emailPreviewNote'})
+ document.addEventListener('DOMContentLoaded',()=>document.body.append(local),{once:true})
+}else document.addEventListener('DOMContentLoaded',()=>{
+(async function subscription(){
+ const api='https://fsaa-subscriptions.loydie319.workers.dev'
+ const specs=[
+ ['followup-email','updates-note','work-patterns'],
+ ['resultEmailForm','emailPreviewNote','everyday-food-study'],
+ ['signup','status','snapshotcv-promo'],
+ ['updates','notice','lwc-promo']
+ ]
+ const spec=specs.find(([id])=>document.getElementById(id)?.tagName==='FORM')
+ if(!spec)return
+ const [id,note,brand]=spec,form=document.getElementById(id),msg=document.getElementById(note)
+ const input=form.querySelector('[type=email]'),button=form.querySelector('button')
+ let check=form.querySelector('[type=checkbox]')
+ if(!check){
+  const label=document.createElement('label')
+  check=document.createElement('input');check.type='checkbox';check.required=true
+  label.append(check);form.prepend(label)
+ }
+ const label=check.closest('label')
+ label.style.cssText='display:flex;align-items:flex-start;gap:10px;line-height:1.5;text-align:left;margin:12px 0;cursor:pointer'
+ check.style.cssText='flex:none;width:18px;height:18px;margin:3px 0;padding:0;appearance:auto'
+ msg.setAttribute('role','status')
+ input.disabled=button.disabled=check.disabled=true
+ form.onsubmit=e=>e.preventDefault()
+ msg.textContent='Checking email availability…'
+ const embedded=self.origin==='null'&&parent!==self
+ async function request(path,body){
+  if(embedded)return new Promise((resolve,reject)=>{
+   const channel=new MessageChannel()
+   const timer=setTimeout(()=>{channel.port1.close();reject()},15000)
+   channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)}
+   parent.postMessage({type:'subscription',path,body},'https://floydstewartandassociates.github.io',[channel.port2])
+  })
+  const r=await fetch(api+path,{signal:AbortSignal.timeout(14000),...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
+  return r.json()
+ }
+ try{
+  const config=await request('/config')
+  if(!config?.consent?.[brand])throw Error()
+  label.replaceChildren(check,config.consent[brand])
+  input.disabled=button.disabled=check.disabled=false
+  msg.textContent='Confirm by email to join. Unsubscribe at any time.'
+  const privacy=document.createElement('details')
+  privacy.innerHTML='<summary>Email privacy notice</summary><p>Floyd Stewart &amp; Associates stores your address and consent history in Cloudflare D1. Resend delivers email. Quiz answers are separate. We keep opt-out records to honour your choice. For help contact marketing@floydstewartandassociates.co.uk.</p>'
+  form.append(privacy)
+  form.onsubmit=async e=>{
+   e.preventDefault()
+   if(button.disabled||!check.checked||!form.reportValidity())return
+   button.disabled=true
+   msg.textContent='Requesting email…'
+   try{
+    const result=await request('/signup',{brand,email:input.value,consent:true,version:config.version})
+    if(!result?.ok)throw Error()
+    form.reset()
+    msg.textContent='Check your inbox for a confirmation or preferences link.'
+    if(typeof reveal==='function'&&form.getClientRects().length){
+     if(brand==='everyday-food-study')studyOpted=true
+     reveal()
+     const notice=document.createElement('p')
+     notice.setAttribute('role','status');notice.textContent=msg.textContent
+     document.querySelector('#result').prepend(notice)
+     setTimeout(()=>notice.remove(),10000)
+    }
+   }catch{msg.textContent='Could not verify your request. Please try again later.'}
+   finally{button.disabled=false}
+  }
+ }catch{
+  label.hidden=true;label.style.display='none'
+  msg.textContent='Email sign-ups are paused. You can continue without signing up.'
+ }
+})()
+},{once:true})
+</script></head><body><main>
 <section id="home" class="view active">
   <header class="efs-home-header">
     <div class="efs-home-header-inner">
@@ -527,7 +606,7 @@ body{font-synthesis:none}
         <p class="finish-progress" id="finishProgress">Step 3 of 3</p>
         <h3 id="emailTitle" tabindex="-1">Be among the first to hear more</h3>
         <p>We’re exploring ways to make everyday food easier. Leave your email if you’d like occasional updates from Everyday Food Study.</p>
-        <form id="resultEmailForm" autocomplete="off">
+        <form onsubmit="return false" id="resultEmailForm" autocomplete="off">
           <label for="resultEmail">Email address</label>
           <input id="resultEmail" type="email" inputmode="email" placeholder="you@example.com" required aria-describedby="emailPreviewNote">
           <label class="update-consent" for="resultEmailConsent">
@@ -535,7 +614,7 @@ body{font-synthesis:none}
             <span>I’d like to receive occasional updates from Everyday Food Study.</span>
           </label>
           <button class="btn yellow" type="submit">Keep me in the loop</button>
-          <p id="emailPreviewNote" class="prep-note">Draft preview. Use a test email. We clear it after this step.</p>
+          <p id="emailPreviewNote" class="prep-note">Email updates are optional.</p>
         </form>
         <div class="result-prep-links">
           <button class="finish-link" type="button" id="emailBack">Back</button>
@@ -1898,11 +1977,7 @@ $('followupBack').onclick = () => {
   }
 };
 
-$('resultEmailForm').onsubmit = event => {
-  studyOpted = $('resultEmailConsent').checked;
-  event.preventDefault();
-  reveal();
-};
+
 $('skipFollowup').onclick = reveal;
 $('skipEmail').onclick = reveal;
 $('emailBack').onclick = () => {
