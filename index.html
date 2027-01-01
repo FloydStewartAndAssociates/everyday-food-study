@@ -555,6 +555,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
     <div class="card followup-card">
       <h2 id="groupNameTitle" tabindex="-1">What should your friends call you?</h2>
       <p>Your name appears next to your food personality.</p>
+      <p>Use a nickname. Copied links include your name and result. The local list clears on reload or after 24 hours.</p>
       <form id="groupNameForm" class="group-field">
         <label for="groupName">Name or nickname</label>
         <input id="groupName" maxlength="32" autocomplete="given-name" required placeholder="e.g. Sam">
@@ -617,7 +618,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
           </label>
           <button class="btn yellow" type="submit">Keep me in the loop</button>
           <p id="emailPreviewNote" class="prep-note">Email updates are optional.</p>
-        </form>
+        <button type="button" class="fs-privacy" aria-haspopup="dialog" aria-controls="fs-policy">Privacy policy</button></form>
         <div class="result-prep-links">
           <button class="finish-link" type="button" id="emailBack">Back</button>
           <button class="finish-link" type="button" id="skipEmail">Skip to my result</button>
@@ -675,6 +676,8 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
       <div id="groupResultMount">
         <section class="card group-board" id="groupBoard" hidden aria-labelledby="groupBoardTitle">
           <h3 id="groupBoardTitle" tabindex="-1">Friends’ results</h3>
+          <p>Names and results stay on this page for up to 24 hours. Reload to clear them. Anyone with a result link can reopen that result.</p>
+          <button type="button" id="clearGroupList" class="btn outline">Clear local results</button>
           <p id="groupBoardHint">Ask your friends to send their group result links. Open each link to add their name and result here.</p>
           <ul id="groupResults" aria-live="polite"></ul>
           <button id="copyGroupResult" class="btn yellow" type="button" hidden>Copy my group result link</button>
@@ -790,7 +793,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
   <p>Personality Result Sample v0.3 DRAFT · 23 December 2026 · Clearer headline and everyday examples.</p>
   <p>v0.32 DRAFT · 23 December 2026 · Integrated the new result card and plain-English copy into the full quiz.</p>
   <p>v0.33 DRAFT · 23 December 2026 · Clearer chef quotes, stronger personality descriptions and highlighted result labels.</p>
-</details></footer>
+</details><button type="button" class="fs-privacy" aria-haspopup="dialog" aria-controls="fs-policy">Privacy policy</button></footer>
 <script>'use strict';
 const qs=[
 {section:'Choosing food',text:"When you're hungry but don't feel like cooking, what do you usually do?",hint:'Choose one or two. Your first choice is the one that fits best.',options:[['Order food for delivery','convenience'],['Pick something up nearby','time'],['Make something simple at home','practical'],['Eat whatever is already available','practical']]},
@@ -2000,21 +2003,35 @@ function groupLink(base, params) {
   return url.href;
 }
 
-function storedGroup(id) {
-  const key = 'efs-group:' + id;
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) || '[]');
-    if (Array.isArray(saved) && !memoryGroups.has(id)) return saved.filter(validGroupEntry);
-    if (Array.isArray(saved)) {
-      const entries = new Map(memoryGroups.get(id).map(entry => [entry.id, entry]));
-      saved.filter(validGroupEntry).forEach(entry => entries.set(entry.id, entry));
-      return [...entries.values()];
-    }
-  } catch {
-    // Storage can be disabled in some previews. Keep the list for this visit.
+// Legacy result links are separate from the live Try with Friends service.
+// Retire only this study's old, undated lists, never other sites' storage.
+try {
+  for (const key of Object.keys(localStorage)) {
+    if (/^efs-group:[a-f0-9]{20}$/.test(key)) localStorage.removeItem(key);
   }
-  return memoryGroups.get(id) || [];
+} catch { /* Storage may be unavailable in an embedded study. */ }
+
+let groupTimer;
+const groupLifetime = 24 * 60 * 60 * 1000;
+function clearLegacyGroup() {
+  clearTimeout(groupTimer);
+  memoryGroups.clear();
+  groupPlayer = null;
+  namePlayerId = '';
+  $('groupName').value = $('groupImportValue').value = $('groupShareFallback').value = '';
+  $('groupShareFallback').hidden = true;
+  $('groupResults').replaceChildren();
+  $('copyGroupResult').hidden = true;
+  $('groupStatus').textContent = 'Local results cleared. Copies you shared are unchanged.';
 }
+
+function checkGroupExpiry() {
+  const list = memoryGroups.get(groupId);
+  if (list && Date.now() >= list.expires) clearLegacyGroup();
+}
+$('clearGroupList').onclick = clearLegacyGroup;
+window.addEventListener('pageshow', checkGroupExpiry);
+document.addEventListener('visibilitychange', checkGroupExpiry);
 
 function validGroupEntry(entry) {
   return !!entry && validGroupId(entry.id) && typeof entry.name === 'string' &&
@@ -2022,15 +2039,16 @@ function validGroupEntry(entry) {
 }
 
 function addGroupEntry(id, entry) {
-  const entries = storedGroup(id).filter(existing => existing.id !== entry.id).slice(-79);
-  entries.push(entry);
-  try {
-    localStorage.setItem('efs-group:' + id, JSON.stringify(entries));
-    memoryGroups.delete(id);
-  } catch {
-    memoryGroups.set(id, entries);
+  checkGroupExpiry();
+  let list = memoryGroups.get(id);
+  if (!list) {
+    list = {expires: Date.now() + groupLifetime, entries: []};
+    memoryGroups.set(id, list);
+    groupTimer = setTimeout(clearLegacyGroup, groupLifetime);
   }
-  return entries;
+  list.entries = list.entries.filter(existing => existing.id !== entry.id).slice(-79);
+  list.entries.push(entry);
+  return list.entries;
 }
 
 function showGroupName(prefill = '', playerId = '') {
@@ -2078,6 +2096,8 @@ function readGroupFragment(input) {
 function openGroupFragment() {
   const parsed = readGroupFragment(window.location.hash);
   if (!parsed) return;
+  try { history.replaceState(history.state, '', location.pathname + location.search); }
+  catch { /* Sandboxed previews may disallow URL updates. */ }
   groupId = parsed.id;
   if (!parsed.entry) {
     showGroupName();
@@ -2141,14 +2161,46 @@ $('groupImportForm').onsubmit = event => {
     return;
   }
   paintGroupBoard(addGroupEntry(groupId, parsed.entry));
-  $('groupStatus').textContent = 'Added ' + parsed.entry.name + '’s result.';
+  $('groupStatus').textContent = 'Result added.';
   field.value = '';
 };
 
-window.addEventListener('storage', event => {
-  if (groupId && event.key === 'efs-group:' + groupId && !$('groupBoard').hidden) {
-    paintGroupBoard(storedGroup(groupId));
-  }
-});
 openGroupFragment();
-</script></body></html>
+</script><style>
+button.fs-privacy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:auto;padding:6px 4px;background:transparent;color:inherit;border:0;box-shadow:none;font:600 14px/1.4 system-ui;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#fs-policy{margin:auto;position:fixed;inset:0;box-sizing:border-box;width:min(600px,94vw);height:auto;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:none;border-radius:18px;background:#fff;color:#252033;padding:0;text-align:left;box-shadow:0 10px 60px #16062240;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+#fs-policy:not([open]){display:none}
+#fs-policy[open]{display:block}
+#fs-policy::backdrop{background:#160822aa}
+#fs-policy .policy-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 5%;background:white;border-bottom:1px solid #ddd}
+#fs-policy .policy-body{padding:4px 5% 20px}
+#fs-policy :is(h2,h3,p,a){font:inherit;color:inherit;letter-spacing:normal;text-transform:none;max-width:none;line-height:1.55;text-align:left;margin:12px 0}
+#fs-policy h2{font-size:21px;font-weight:750;margin:0}
+#fs-policy h3{font-size:18px;font-weight:700;margin:24px 0 4px}
+#fs-policy a{color:#553090;text-decoration:underline;overflow-wrap:anywhere;white-space:normal}
+#fs-policy button{font:600 15px system-ui;color:white;background:#352048;border:0;border-radius:24px;padding:10px 16px;width:auto;min-height:44px;cursor:pointer}
+</style>
+<dialog id="fs-policy" aria-labelledby="fs-policy-title">
+<div class="policy-head"><h2 id="fs-policy-title">Privacy policy</h2><button type="button" autofocus>Close</button></div>
+<div class="policy-body"><p><strong>Everyday Food Study</strong> · 1 January 2027 · Review draft</p>
+<p>Floyd Stewart &amp; Associates is responsible for your personal information on this site.</p>
+<h3>Try with Friends</h3>
+<p>Individual answers stay on the quiz page. If you choose to share, Cloudflare hosts your nickname, result type and a participant identifier. Anyone with the room link can see shared nicknames and results. Use a nickname and share privately. You can remove your result. Rooms expire 24 hours after creation. This tab uses session storage to recognise your entry.</p><p>Older Food Study links can include a name and result. Imported lists are kept in page memory for up to 24 hours. Use Clear local results or reload to remove the list. Copies of links can still reveal the result. The study removes old saved group lists from this browser when storage is available.</p><h3>Optional email updates</h3>
+<p>You can use this site without signing up. If you opt in, we use your consent to send updates for the brand you selected. We keep your email, brand, consent wording, dates and status in Cloudflare D1, separate from quiz answers. Resend delivers the emails. The form checks availability with Cloudflare before you sign up.</p>
+<p>Confirm within 24 hours. New unconfirmed records are scheduled for hourly cleanup after expiry. You can withdraw consent at any time using the unsubscribe link or by contacting us. If a link expires, request a fresh one using the same form. Authorised staff can export active subscriptions.</p>
+<p>We keep your subscription while you are signed up. We retain consent history and opt-out records as needed to document your choice and prevent unwanted mail. We use short-lived request counters to limit abuse.</p><h3>Hosting and site operation</h3>
+<p>GitHub Pages hosts this site. Our hosting providers receive connection details such as IP address, browser and request time to serve pages and prevent misuse. We rely on our legitimate interests in running a reliable site and protecting it from abuse.</p><h3>Your choices and rights</h3>
+<p>Contact <a href="mailto:marketing@floydstewartandassociates.co.uk">marketing@floydstewartandassociates.co.uk</a> to ask for access, correction, deletion, restriction or a portable copy of your data, or to object to processing. These rights depend on the circumstances. You can also complain to the UK Information Commissioner’s Office at ico.org.uk.</p>
+</div></dialog>
+<script>
+(() => {
+  const policy = document.getElementById('fs-policy');
+  policy.querySelector('button').onclick = () => policy.close();
+  document.addEventListener('click', event => {
+    if (!event.target.closest('button.fs-privacy')) return;
+    policy.showModal();
+    policy.scrollTop = 0;
+  });
+})();
+</script>
+</body></html>
